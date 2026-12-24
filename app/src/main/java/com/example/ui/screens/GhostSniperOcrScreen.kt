@@ -86,7 +86,7 @@ fun GhostSniperOcrScreen(
       IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back", tint = EmeraldMastery) }
       Spacer(Modifier.width(8.dp))
       Column {
-        Text("MODE [GHOST_SNIPER_OCR]", color = EmeraldMastery, fontSize = 13.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, letterSpacing = 1.sp)
+        Text("MODE [GHOST_SNIPER_OCR]", color = EmeraldMastery, fontSize = 13.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif, letterSpacing = 1.sp)
         Text("On-device image text extraction", color = SilverMuted, fontSize = 10.sp)
       }
     }
@@ -96,9 +96,9 @@ fun GhostSniperOcrScreen(
           Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Filled.CameraAlt, null, tint = EmeraldMastery, modifier = Modifier.size(16.dp))
             Spacer(Modifier.width(6.dp))
-            Text("OPTICAL TEXT CAPTURE", color = EmeraldMastery, fontSize = 10.sp, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold)
+            Text("OPTICAL TEXT CAPTURE", color = EmeraldMastery, fontSize = 10.sp, fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold)
           }
-          Text("${rawScanText.length} CHARS", color = SilverDim, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+          Text("${rawScanText.length} CHARS", color = SilverDim, fontSize = 10.sp, fontFamily = FontFamily.SansSerif)
         }
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -115,7 +115,7 @@ fun GhostSniperOcrScreen(
         BasicTextField(
           value = rawScanText, onValueChange = { rawScanText = it; successFeedback = false },
           modifier = Modifier.fillMaxWidth().height(190.dp).clip(RoundedCornerShape(12.dp)).background(ObsidianSurfaceElevated).border(.8.dp, ObsidianBorder, RoundedCornerShape(12.dp)).padding(12.dp).testTag("ocr_text_input"),
-          textStyle = TextStyle(color = SilverText, fontSize = 12.sp, fontFamily = FontFamily.Monospace, lineHeight = 17.sp),
+          textStyle = TextStyle(color = SilverText, fontSize = 12.sp, fontFamily = FontFamily.SansSerif, lineHeight = 17.sp),
           cursorBrush = SolidColor(EmeraldMastery),
           decorationBox = { inner ->
             Box {
@@ -125,7 +125,7 @@ fun GhostSniperOcrScreen(
           }
         )
         Spacer(Modifier.height(10.dp))
-        Text(status, color = if (status.contains("failed") || status.contains("No readable")) AmberAccent else SilverMuted, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+        Text(status, color = if (status.contains("failed") || status.contains("No readable")) AmberAccent else SilverMuted, fontSize = 10.sp, fontFamily = FontFamily.SansSerif)
         Spacer(Modifier.height(14.dp))
         ElevatedButton(
           onClick = { onExtract(rawScanText.trim()); successFeedback = true },
@@ -134,11 +134,11 @@ fun GhostSniperOcrScreen(
           shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(48.dp).testTag("execute_ocr_sniper_button")
         ) {
           Icon(Icons.Filled.FlashOn, null, modifier = Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
-          Text("SNIPE ITCH + SKELETON INTO FEED", fontWeight = FontWeight.Bold, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
+          Text("SNIPE ITCH + SKELETON INTO FEED", fontWeight = FontWeight.Bold, fontSize = 12.sp, fontFamily = FontFamily.SansSerif)
         }
         if (successFeedback) {
           Spacer(Modifier.height(8.dp))
-          Text("Text sent to the Feed extraction pipeline.", color = EmeraldMastery, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
+          Text("Text sent to the Feed extraction pipeline.", color = EmeraldMastery, fontSize = 11.sp, fontFamily = FontFamily.SansSerif)
         }
       }
     }

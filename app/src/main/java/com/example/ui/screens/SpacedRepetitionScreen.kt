@@ -98,7 +98,7 @@ fun SpacedRepetitionScreen(
           color = Color(0xFFA78BFA),
           fontSize = 13.sp,
           fontWeight = FontWeight.Bold,
-          fontFamily = FontFamily.Monospace,
+          fontFamily = FontFamily.SansSerif,
           letterSpacing = 1.sp
         )
         Text(
@@ -148,7 +148,7 @@ fun SpacedRepetitionScreen(
           text = "CARDS QUEUED FOR RECALL VERIFICATION",
           color = SilverDim,
           fontSize = 10.sp,
-          fontFamily = FontFamily.Monospace,
+          fontFamily = FontFamily.SansSerif,
           letterSpacing = 1.sp
         )
       }
@@ -185,7 +185,7 @@ fun SpacedRepetitionScreen(
               text = stageBadge,
               color = if (card.recallStage >= 3) EmeraldMastery else AmberAccent,
               fontSize = 10.sp,
-              fontFamily = FontFamily.Monospace,
+              fontFamily = FontFamily.SansSerif,
               fontWeight = FontWeight.Bold
             )
           }
@@ -259,7 +259,7 @@ private fun IntervalStatCard(
       text = label,
       color = accentColor,
       fontSize = 10.sp,
-      fontFamily = FontFamily.Monospace,
+      fontFamily = FontFamily.SansSerif,
       fontWeight = FontWeight.Bold
     )
     Spacer(modifier = Modifier.height(4.dp))
