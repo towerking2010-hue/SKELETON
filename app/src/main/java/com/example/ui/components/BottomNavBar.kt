@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.DynamicFeed
 import androidx.compose.material.icons.filled.Psychology
@@ -72,7 +74,16 @@ fun BottomNavBar(
       horizontalArrangement = Arrangement.SpaceAround,
       verticalAlignment = Alignment.CenterVertically
     ) {
-      // 1. Feed
+      BottomNavItem(
+        label = if (currentLanguage == LanguageSetting.SINHALA) "මුල් පිටුව" else "HOME",
+        selected = currentTab == MainTab.HOME,
+        selectedIcon = Icons.Filled.Home,
+        unselectedIcon = Icons.Outlined.Home,
+        testTag = "bottom_nav_home",
+        onClick = { onSelectTab(MainTab.HOME) }
+      )
+
+      // Feed
       val feedLabel = if (currentLanguage == LanguageSetting.SINHALA) "සොයන්න" else "FEED"
       BottomNavItem(
         label = feedLabel,

@@ -27,6 +27,7 @@ import com.example.ui.screens.CoreScreen
 import com.example.ui.screens.DeepDiveScreen
 import com.example.ui.screens.DreamStateEngineScreen
 import com.example.ui.screens.FeedScreen
+import com.example.ui.screens.DashboardScreen
 import com.example.ui.screens.GhostSniperOcrScreen
 import com.example.ui.screens.GroundingScreen
 import com.example.ui.screens.ImageStudioScreen
@@ -273,7 +274,7 @@ fun SkeletonApp(
       .fillMaxSize()
       .background(ObsidianBg),
     topBar = {
-      TopHeaderBar(
+      if (currentTab != MainTab.FEED) TopHeaderBar(
         currentLanguage = systemLanguage,
         adrenalMode = adrenalMode,
         selectedIntelligenceMode = intelligenceMode,
@@ -291,7 +292,7 @@ fun SkeletonApp(
       )
     },
     bottomBar = {
-      BottomNavBar(
+      if (currentTab != MainTab.FEED) BottomNavBar(
         currentTab = currentTab,
         currentLanguage = systemLanguage,
         onSelectTab = { tab -> viewModel.selectTab(tab) }
@@ -304,6 +305,19 @@ fun SkeletonApp(
         .padding(innerPadding)
     ) {
       when (currentTab) {
+        MainTab.HOME -> {
+          DashboardScreen(
+            cards = feedCards,
+            savedCount = savedCards.size,
+            dueReviewCount = dueReviewCards.size,
+            currentLanguage = systemLanguage,
+            onOpenFeed = { viewModel.selectTab(MainTab.FEED) },
+            onOpenCore = { viewModel.selectTab(MainTab.CORE) },
+            onOpenVault = { viewModel.selectTab(MainTab.SAVED) },
+            onOpenDrawer = { viewModel.openDrawer() },
+            onContinueCard = { cardId -> viewModel.openDeepDive(cardId) }
+          )
+        }
         MainTab.FEED -> {
           FeedScreen(
             cards = feedCards,
@@ -315,7 +329,11 @@ fun SkeletonApp(
             onTriggerGhostChallenge = { viewModel.triggerMicroChallenge() },
             onAnswerGhostChallenge = { challenge, answer ->
               viewModel.answerGhostChallenge(challenge, answer)
-            }
+            },
+            onOpenHome = { viewModel.selectTab(MainTab.HOME) },
+            onOpenCore = { viewModel.selectTab(MainTab.CORE) },
+            onOpenVault = { viewModel.selectTab(MainTab.SAVED) },
+            onOpenDrawer = { viewModel.openDrawer() }
           )
         }
         MainTab.CORE -> {
