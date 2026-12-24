@@ -76,7 +76,7 @@ fun ConceptColliderScreen(
       .background(ObsidianBg)
       .navigationBarsPadding()
   ) {
-    · Header
+    // Header
     Row(
       modifier = Modifier
         .fillMaxWidth()
@@ -96,7 +96,7 @@ fun ConceptColliderScreen(
       Spacer(modifier = Modifier.width(8.dp))
       Column {
         Text(
-          text = "CONCEPT_COLLIDER]",
+          text = "Concept collider",
           color = AmberAccent,
           fontSize = 13.sp,
           fontWeight = FontWeight.Bold,
@@ -118,7 +118,7 @@ fun ConceptColliderScreen(
         .padding(16.dp),
       verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-      · Collider Chamber UI
+      // Collider Chamber UI
       item {
         Column(
           modifier = Modifier
@@ -139,7 +139,7 @@ fun ConceptColliderScreen(
 
           Spacer(modifier = Modifier.height(14.dp))
 
-          · Card A Slot
+          // Card A Slot
           SelectedColliderSlot(
             label = "COMPONENT ALPHA",
             card = cardA,
@@ -148,7 +148,7 @@ fun ConceptColliderScreen(
 
           Spacer(modifier = Modifier.height(8.dp))
 
-          · Collision Icon
+          // Collision Icon
           Box(
             modifier = Modifier.fillMaxWidth(),
             contentAlignment = Alignment.Center
@@ -167,7 +167,7 @@ fun ConceptColliderScreen(
 
           Spacer(modifier = Modifier.height(8.dp))
 
-          · Card B Slot
+          // Card B Slot
           SelectedColliderSlot(
             label = "COMPONENT BETA",
             card = cardB,
@@ -176,7 +176,7 @@ fun ConceptColliderScreen(
 
           Spacer(modifier = Modifier.height(18.dp))
 
-          · Collide Action Button
+          // Collide Action Button
           ElevatedButton(
             onClick = {
               val first = cardA

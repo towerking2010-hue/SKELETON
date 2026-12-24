@@ -207,7 +207,7 @@ fun AudiobookCaptionScreen(
           try {
             context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
           } catch (_: Exception) { }
-          · PDF/EPUB extraction and scanned-page OCR run off the UI thread.
+          // PDF/EPUB extraction and scanned-page OCR run off the UI thread.
           importStatus = if (currentLanguage == LanguageSetting.SINHALA) "ගොනුව කියවමින්…" else "Reading document…"
           val imported = withContext(Dispatchers.IO) {
             readImportedBook(context, uri, currentLanguage) { message ->

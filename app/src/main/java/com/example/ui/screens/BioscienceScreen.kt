@@ -64,7 +64,7 @@ fun BioscienceScreen(
       .background(ObsidianBg)
       .navigationBarsPadding()
   ) {
-    · Header
+    // Header
     Row(
       modifier = Modifier
         .fillMaxWidth()

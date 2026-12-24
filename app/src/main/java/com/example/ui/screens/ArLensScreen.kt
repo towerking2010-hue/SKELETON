@@ -156,7 +156,7 @@ fun ArLensScreen(
     Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 14.dp).clip(RoundedCornerShape(24.dp)).border(1.dp, CyanNeon.copy(alpha = .5f), RoundedCornerShape(24.dp))) {
       if (cameraGranted) {
         AndroidView(factory = { previewView }, modifier = Modifier.fillMaxSize())
-        · HUD brackets frame the actual camera preview; the scan itself comes from ML Kit.
+        // HUD brackets frame the actual camera preview; the scan itself comes from ML Kit.
         Column(Modifier.align(Alignment.TopStart).padding(12.dp)) {
           Text("[ LIVE CAMERA ]", color = CyanNeon, fontSize = 10.sp, fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold)
         }

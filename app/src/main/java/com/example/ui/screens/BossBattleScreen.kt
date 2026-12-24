@@ -107,7 +107,7 @@ fun BossBattleScreen(
       .background(ObsidianBg)
       .navigationBarsPadding()
   ) {
-    · Header
+    // Header
     Row(
       modifier = Modifier
         .fillMaxWidth()
@@ -127,7 +127,7 @@ fun BossBattleScreen(
       Spacer(modifier = Modifier.width(8.dp))
       Column {
         Text(
-          text = "BOSS_BATTLE]",
+          text = "Boss battle",
           color = CrimsonAdrenal,
           fontSize = 13.sp,
           fontWeight = FontWeight.Bold,
@@ -149,7 +149,7 @@ fun BossBattleScreen(
         .padding(16.dp),
       verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-      · Countdown Bar
+      // Countdown Bar
       Column(
         modifier = Modifier
           .fillMaxWidth()
@@ -192,7 +192,7 @@ fun BossBattleScreen(
         )
       }
 
-      · Scenario Question Card
+      // Scenario Question Card
       Column(
         modifier = Modifier
           .fillMaxWidth()
@@ -219,7 +219,7 @@ fun BossBattleScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        · Multiple choice options
+        // Multiple choice options
         options.forEachIndexed { index, option ->
           val isSelected = selectedChoiceIndex == index
           val isCorrect = index == correctIndex
