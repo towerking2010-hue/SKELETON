@@ -138,18 +138,18 @@ fun YggdrasilGraphScreen(
       Spacer(modifier = Modifier.width(8.dp))
       Column {
         Text(
-          text = "YGGDRASIL · MULTIVERSAL KNOWLEDGE TREE",
+          text = "Yggdrasil",
           color = SilverText,
           fontSize = 13.sp,
           fontWeight = FontWeight.Bold,
-          fontFamily = FontFamily.Monospace,
-          letterSpacing = 1.sp
+          fontFamily = FontFamily.SansSerif,
+          letterSpacing = 0.sp
         )
         Text(
-          text = "${cards.size} Linked Knowledge Nodes",
+          text = "${cards.size} connected ideas",
           color = CyanNeon,
           fontSize = 10.sp,
-          fontFamily = FontFamily.Monospace
+          fontFamily = FontFamily.SansSerif
         )
       }
     }
@@ -246,10 +246,10 @@ fun YggdrasilGraphScreen(
           .align(Alignment.TopStart)
       ) {
         Text(
-          text = "ROOT → DOMAINS → CONCEPTS → CROSS-UNIVERSE LINKS",
+          text = "Explore how your saved ideas connect",
           color = SilverDim,
           fontSize = 11.sp,
-          fontFamily = FontFamily.Monospace
+          fontFamily = FontFamily.SansSerif
         )
       }
     }
@@ -266,11 +266,11 @@ fun YggdrasilGraphScreen(
           .padding(16.dp)
       ) {
         Text(
-          text = "[TREE_NODE: ${selectedCard.branchDomain} | ${selectedCard.title} | ${selectedCard.crossLinkTarget ?: "Root"}]",
+          text = "${selectedCard.branchDomain}  ·  Connected idea",
           color = CyanNeon,
           fontSize = 10.sp,
-          fontFamily = FontFamily.Monospace,
-          fontWeight = FontWeight.Bold
+          fontFamily = FontFamily.SansSerif,
+          fontWeight = FontWeight.SemiBold
         )
 
         Spacer(modifier = Modifier.height(6.dp))
@@ -313,10 +313,10 @@ fun YggdrasilGraphScreen(
           )
           Spacer(modifier = Modifier.width(6.dp))
           Text(
-            text = "DEEPDIVE INTO NODE",
+            text = "Explore this idea",
             fontWeight = FontWeight.Bold,
             fontSize = 12.sp,
-            fontFamily = FontFamily.Monospace
+            fontFamily = FontFamily.SansSerif
           )
         }
       }

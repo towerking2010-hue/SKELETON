@@ -26,7 +26,7 @@ fun TopHeaderBar(currentLanguage: LanguageSetting, adrenalMode: Boolean, selecte
   Row(verticalAlignment=Alignment.CenterVertically) {
    Box(Modifier.size(34.dp).clip(CircleShape).background(ObsidianSurfaceElevated),contentAlignment=Alignment.Center){SkeletonBracketLogo(size=21.dp,accentColor=CyanNeon)}
    Spacer(Modifier.width(10.dp))
-   Column(verticalArrangement=Arrangement.spacedBy(2.dp)){Text("SKELETON",color=SilverText,fontSize=14.sp,fontWeight=FontWeight.Bold,letterSpacing=1.5.sp);Text("A PERSONAL KNOWLEDGE SPACE",color=SilverMuted,fontSize=7.sp,letterSpacing=1.sp)}
+   Column(verticalArrangement=Arrangement.spacedBy(2.dp)){Text("SKELETON",color=SilverText,fontSize=14.sp,fontWeight=FontWeight.Bold,letterSpacing=0.8.sp);Text("A space to keep learning",color=SilverMuted,fontSize=9.sp,letterSpacing=0.sp)}
   }
   Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(6.dp)) {
    Box(Modifier.clip(RoundedCornerShape(18.dp)).background(ObsidianSurface).clickable(onClick=onToggleIntelligenceMode).padding(horizontal=10.dp,vertical=8.dp).testTag("intelligence_mode_toggle")){Text(if(selectedIntelligenceMode==IntelligenceMode.CORE)"CORE" else "DEEPDIVE",color=CyanNeon,fontSize=9.sp,fontWeight=FontWeight.SemiBold)}

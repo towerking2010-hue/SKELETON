@@ -126,11 +126,11 @@ fun SubsystemDrawer(
         ) {
           Column {
             Text(
-              text = "EXPLORE SKELETON",
+              text = "Explore SKELETON",
               color = CyanNeon,
               fontSize = 12.sp,
               fontFamily = FontFamily.SansSerif,
-              letterSpacing = 2.sp,
+              letterSpacing = 0.2.sp,
               fontWeight = FontWeight.Bold
             )
             Text(
@@ -187,9 +187,9 @@ fun SubsystemDrawer(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        DrawerSectionHeader("ACCOUNT")
+        DrawerSectionHeader("Account")
         SubsystemRowItem(
-          title = "SKELETON IDENTITY",
+          title = "Your profile",
           description = "Your name, email account and personal progress",
           icon = Icons.Filled.Person,
           accentColor = CyanNeon,
@@ -199,7 +199,7 @@ fun SubsystemDrawer(
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        DrawerSectionHeader("LEARN & RESEARCH")
+        DrawerSectionHeader("Learn & research")
         // Research Desk: free public bibliographic metadata, no model inference.
         SubsystemRowItem(
           title = "Research Desk",

@@ -94,13 +94,13 @@ fun ArenaScreen(
   ) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
       Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-        Text(if (currentLanguage == LanguageSetting.SINHALA) "චින්තන පුහුණු පිටිය" else "THE ARENA", color = CyanNeon, fontSize = 12.sp, fontWeight = FontWeight.Black, fontFamily = FontFamily.Monospace, letterSpacing = 2.sp)
+        Text(if (currentLanguage == LanguageSetting.SINHALA) "චින්තන පුහුණු පිටිය" else "The Arena", color = CyanNeon, fontSize = 12.sp, fontWeight = FontWeight.Black, fontFamily = FontFamily.SansSerif, letterSpacing = 0.sp)
         Text(if (currentLanguage == LanguageSetting.SINHALA) { if (displayName.isBlank()) "ඔබේ පුහුණු පිටියට සාදරයෙන් පිළිගනිමු. ඔබේ සිතීමේ හැකියාව දියුණු කරගන්න." else "ආයුබෝවන්, $displayName. ඔබේ පුහුණු පිටිය සූදානම්." } else if (displayName.isBlank()) "Welcome to your Arena. Train your thinking." else "Welcome, $displayName. Your Arena is ready.", color = SilverMuted, fontSize = 12.sp)
       }
       Box(
         Modifier.clip(RoundedCornerShape(12.dp)).background(ObsidianSurfaceElevated)
           .border(1.dp, ObsidianBorder, RoundedCornerShape(12.dp)).clickable(onClick = onBack).padding(horizontal = 13.dp, vertical = 9.dp)
-      ) { Text(if (currentLanguage == LanguageSetting.SINHALA) "පිටවන්න" else "EXIT", color = SilverMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold) }
+      ) { Text(if (currentLanguage == LanguageSetting.SINHALA) "පිටවන්න" else "Back", color = SilverMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold) }
     }
 
     Row(horizontalArrangement = Arrangement.spacedBy(9.dp), modifier = Modifier.fillMaxWidth()) {
@@ -109,7 +109,7 @@ fun ArenaScreen(
       StatPanel(if (currentLanguage == LanguageSetting.SINHALA) "තත්ත්වය" else "RANK", rankLabel, Modifier.weight(1f))
     }
 
-    Text(if (currentLanguage == LanguageSetting.SINHALA) "පුහුණු පරීක්ෂණයක් තෝරන්න" else "CHOOSE YOUR TRIAL", color = SilverMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, letterSpacing = 1.sp)
+    Text(if (currentLanguage == LanguageSetting.SINHALA) "පුහුණු පරීක්ෂණයක් තෝරන්න" else "Choose a challenge", color = SilverMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif, letterSpacing = 1.sp)
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
       ArenaEngine.modes.forEach { mode ->
         val selected = selectedMode == mode
@@ -124,7 +124,7 @@ fun ArenaScreen(
     if (challenge == null) {
       Box(Modifier.fillMaxWidth().height(220.dp), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(9.dp)) {
-          Text(if (currentLanguage == LanguageSetting.SINHALA) "සියලු පරීක්ෂණ අවසන්" else "TRIALS CLEARED", color = EmeraldMastery, fontSize = 17.sp, fontWeight = FontWeight.Black, fontFamily = FontFamily.Monospace)
+          Text(if (currentLanguage == LanguageSetting.SINHALA) "සියලු පරීක්ෂණ අවසන්" else "All challenges completed", color = EmeraldMastery, fontSize = 17.sp, fontWeight = FontWeight.Black, fontFamily = FontFamily.Monospace)
           Text(if (currentLanguage == LanguageSetting.SINHALA) "මෙම කාණ්ඩයේ ඇති සියලුම පරීක්ෂණ ඔබ අවසන් කර ඇත." else "You've completed every available challenge in this category.", color = SilverMuted, fontSize = 12.sp)
           Text(if (currentLanguage == LanguageSetting.SINHALA) "තවත් කාණ්ඩයක් තෝරාගෙන ඉදිරියට යන්න." else "Choose another trial to keep exploring.", color = SilverDim, fontSize = 11.sp)
         }
@@ -165,14 +165,14 @@ fun ArenaScreen(
       verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
       Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(if (currentLanguage == LanguageSetting.SINHALA) "ඊළඟ මට්ටම" else "NEXT LEVEL", color = SilverMuted, fontSize = 9.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
+        Text(if (currentLanguage == LanguageSetting.SINHALA) "ඊළඟ මට්ටම" else "Next level", color = SilverMuted, fontSize = 9.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
         Text("${profile.levelProgress} / 100 XP", color = CyanNeon, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
       }
       Box(Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(ObsidianBorder)) {
         Box(Modifier.fillMaxWidth(profile.levelProgress / 100f).height(6.dp).clip(CircleShape).background(CyanNeon))
       }
       Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(if (currentLanguage == LanguageSetting.SINHALA) "විවෘත කළ ප්‍රදේශ" else "TERRITORIES", color = SilverMuted, fontSize = 9.sp, fontFamily = FontFamily.Monospace)
+        Text(if (currentLanguage == LanguageSetting.SINHALA) "විවෘත කළ ප්‍රදේශ" else "Progress", color = SilverMuted, fontSize = 9.sp, fontFamily = FontFamily.Monospace)
         Text(
           if (currentLanguage == LanguageSetting.SINHALA) "${ArenaEngine.unlockedTerritories(profile.xp)} / 5 විවෘත කර ඇත"
           else "${ArenaEngine.unlockedTerritories(profile.xp)} / 5 unlocked",
@@ -186,7 +186,7 @@ fun ArenaScreen(
         .border(1.dp, ObsidianBorder, RoundedCornerShape(15.dp)).padding(11.dp),
       verticalArrangement = Arrangement.spacedBy(7.dp)
     ) {
-      Text(if (currentLanguage == LanguageSetting.SINHALA) "ඔබේ චින්තන හැකියාවන්" else "YOUR COGNITIVE PROFILE", color = CyanNeon, fontSize = 9.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, letterSpacing = 1.sp)
+      Text(if (currentLanguage == LanguageSetting.SINHALA) "ඔබේ චින්තන හැකියාවන්" else "Your progress", color = CyanNeon, fontSize = 9.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, letterSpacing = 1.sp)
       Text(
         if (currentLanguage == LanguageSetting.SINHALA)
           "මුලින් මූලික හැකියාව පරීක්ෂා කරයි. ඉන්පසු වැඩි පුහුණුවක් අවශ්‍ය කුසලතාවට ප්‍රමුඛත්වය දෙයි. මෙය IQ පරීක්ෂණයක් නොවේ."
