@@ -96,21 +96,21 @@ fun AudioTranscribeScreen(currentLanguage: LanguageSetting, onBack: () -> Unit, 
       IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back", tint = EmeraldMastery) }
       Spacer(Modifier.width(8.dp))
       Column {
-        Text("AUDIO TRANSCRIBE", color = EmeraldMastery, fontSize = 13.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
+        Text("AUDIO TRANSCRIBE", color = EmeraldMastery, fontSize = 13.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif)
         Text("Android device speech recognition · " + if (currentLanguage == LanguageSetting.SINHALA) "Sinhala" else "English", color = SilverMuted, fontSize = 10.sp)
       }
     }
     Column(Modifier.weight(1f).fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
       Column(Modifier.weight(1f).fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(ObsidianSurface).border(1.dp, ObsidianBorder, RoundedCornerShape(22.dp)).padding(18.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-          Row(verticalAlignment = Alignment.CenterVertically) { Icon(Icons.Filled.TextFields, null, tint = EmeraldMastery, modifier = Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text("TRANSCRIPTION", color = EmeraldMastery, fontSize = 10.sp, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold) }
+          Row(verticalAlignment = Alignment.CenterVertically) { Icon(Icons.Filled.TextFields, null, tint = EmeraldMastery, modifier = Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text("TRANSCRIPTION", color = EmeraldMastery, fontSize = 10.sp, fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold) }
           if (busy) CircularProgressIndicator(Modifier.size(14.dp), color = EmeraldMastery, strokeWidth = 2.dp)
         }
         Spacer(Modifier.height(14.dp))
-        Text(output.ifBlank { "Recognized speech appears here. No sample text is inserted." }, color = if (output.isBlank()) SilverMuted else SilverText, fontSize = 14.sp, fontFamily = FontFamily.Monospace, lineHeight = 21.sp)
+        Text(output.ifBlank { "Recognized speech appears here. No sample text is inserted." }, color = if (output.isBlank()) SilverMuted else SilverText, fontSize = 14.sp, fontFamily = FontFamily.SansSerif, lineHeight = 21.sp)
       }
       Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(ObsidianSurfaceElevated).border(1.dp, EmeraldMastery.copy(alpha = .4f), RoundedCornerShape(22.dp)).padding(18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(if (listening) "MICROPHONE ACTIVE" else "MICROPHONE INPUT", color = if (listening) AmberAccent else SilverMuted, fontSize = 11.sp, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold)
+        Text(if (listening) "MICROPHONE ACTIVE" else "MICROPHONE INPUT", color = if (listening) AmberAccent else SilverMuted, fontSize = 11.sp, fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(14.dp))
         IconButton(
           onClick = {
@@ -130,7 +130,7 @@ fun AudioTranscribeScreen(currentLanguage: LanguageSetting, onBack: () -> Unit, 
           Icon(if (listening) Icons.Filled.Stop else Icons.Filled.Mic, "Start or stop microphone", tint = ObsidianBg, modifier = Modifier.size(36.dp))
         }
         Spacer(Modifier.height(12.dp))
-        Text(status, color = SilverDim, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
+        Text(status, color = SilverDim, fontSize = 11.sp, fontFamily = FontFamily.SansSerif)
         if (output.isNotBlank()) {
           Spacer(Modifier.height(12.dp))
           ElevatedButton(onClick = { onAddToFeed(output); status = "Transcript sent to Feed." }, colors = ButtonDefaults.elevatedButtonColors(containerColor = EmeraldMastery, contentColor = ObsidianBg), shape = RoundedCornerShape(12.dp)) { Text("SAVE TRANSCRIPT TO FEED", fontWeight = FontWeight.Bold, fontSize = 11.sp) }

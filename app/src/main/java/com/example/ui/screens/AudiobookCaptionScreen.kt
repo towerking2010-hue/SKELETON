@@ -207,7 +207,7 @@ fun AudiobookCaptionScreen(
           try {
             context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
           } catch (_: Exception) { }
-          // PDF/EPUB extraction and scanned-page OCR run off the UI thread.
+          · PDF/EPUB extraction and scanned-page OCR run off the UI thread.
           importStatus = if (currentLanguage == LanguageSetting.SINHALA) "ගොනුව කියවමින්…" else "Reading document…"
           val imported = withContext(Dispatchers.IO) {
             readImportedBook(context, uri, currentLanguage) { message ->
@@ -330,7 +330,7 @@ fun AudiobookCaptionScreen(
           SkeletonBracketLogo(size = 18.dp, accentColor = CyanNeon)
           Spacer(Modifier.width(8.dp))
           Text(if (si) "ශ්‍රව්‍ය පොත සහ උපසිරැසි" else "AUDIOBOOK & CAPTIONS", color = CyanNeon, fontSize = 12.sp,
-            fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+            fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
         }
         Icon(Icons.Filled.VolumeUp, "Audio engine", tint = if (isPlaying) EmeraldMastery else SilverDim)
       }
@@ -377,7 +377,7 @@ fun AudiobookCaptionScreen(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(ObsidianSurface)
           .border(1.dp, ObsidianBorder, RoundedCornerShape(20.dp)).padding(14.dp)
       ) {
-        Text(document.chapter, color = AmberAccent, fontSize = 10.sp, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold)
+        Text(document.chapter, color = AmberAccent, fontSize = 10.sp, fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(4.dp))
         Text(document.title, color = SilverText, fontSize = 17.sp, fontWeight = FontWeight.Bold)
         Text(document.author, color = SilverMuted, fontSize = 11.sp)
@@ -422,8 +422,8 @@ fun AudiobookCaptionScreen(
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
           Text(if (si) "වාක්‍යය ${if (sentences.isEmpty()) 0 else currentSentence + 1} / ${sentences.size}"
             else "SENTENCE ${if (sentences.isEmpty()) 0 else currentSentence + 1} / ${sentences.size}",
-            color = SilverMuted, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
-          Text("${playbackSpeed}x", color = CyanNeon, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+            color = SilverMuted, fontSize = 10.sp, fontFamily = FontFamily.SansSerif)
+          Text("${playbackSpeed}x", color = CyanNeon, fontSize = 10.sp, fontFamily = FontFamily.SansSerif)
         }
         Text(voiceStatus, color = if (selectedVoiceAvailable) SilverMuted else AmberAccent,
           fontSize = 10.sp, modifier = Modifier.padding(top = 5.dp))

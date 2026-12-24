@@ -75,7 +75,7 @@ fun BossBattleScreen(
   var selectedChoiceIndex by remember { mutableStateOf<Int?>(null) }
   var score by remember { mutableIntStateOf(0) }
 
-  val questionTitle = activeCard?.let { "STRESS TEST // " + it.title } ?: "NO VAULT CONCEPT AVAILABLE"
+  val questionTitle = activeCard?.let { "STRESS TEST · " + it.title } ?: "NO VAULT CONCEPT AVAILABLE"
   val questionScenario = activeCard?.challengeScenario?.takeIf { it.isNotBlank() }
     ?: activeCard?.let { "Explain the central mechanism of " + it.title + " and identify the condition under which it can fail." }
     ?: "Save or create a learning card first, then launch Boss Battle."
@@ -107,7 +107,7 @@ fun BossBattleScreen(
       .background(ObsidianBg)
       .navigationBarsPadding()
   ) {
-    // Header
+    · Header
     Row(
       modifier = Modifier
         .fillMaxWidth()
@@ -127,11 +127,11 @@ fun BossBattleScreen(
       Spacer(modifier = Modifier.width(8.dp))
       Column {
         Text(
-          text = "MODE [BOSS_BATTLE]",
+          text = "BOSS_BATTLE]",
           color = CrimsonAdrenal,
           fontSize = 13.sp,
           fontWeight = FontWeight.Bold,
-          fontFamily = FontFamily.Monospace,
+          fontFamily = FontFamily.SansSerif,
           letterSpacing = 1.sp
         )
         Text(
@@ -149,7 +149,7 @@ fun BossBattleScreen(
         .padding(16.dp),
       verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-      // Countdown Bar
+      · Countdown Bar
       Column(
         modifier = Modifier
           .fillMaxWidth()
@@ -167,14 +167,14 @@ fun BossBattleScreen(
             text = "STRESS CLOCK",
             color = CrimsonAdrenal,
             fontSize = 10.sp,
-            fontFamily = FontFamily.Monospace,
+            fontFamily = FontFamily.SansSerif,
             fontWeight = FontWeight.Bold
           )
           Text(
             text = "${timerSeconds}s REMAINING",
             color = if (timerSeconds <= 10) CrimsonAdrenal else AmberAccent,
             fontSize = 12.sp,
-            fontFamily = FontFamily.Monospace,
+            fontFamily = FontFamily.SansSerif,
             fontWeight = FontWeight.Bold
           )
         }
@@ -192,7 +192,7 @@ fun BossBattleScreen(
         )
       }
 
-      // Scenario Question Card
+      · Scenario Question Card
       Column(
         modifier = Modifier
           .fillMaxWidth()
@@ -219,7 +219,7 @@ fun BossBattleScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Multiple choice options
+        · Multiple choice options
         options.forEachIndexed { index, option ->
           val isSelected = selectedChoiceIndex == index
           val isCorrect = index == correctIndex
@@ -252,7 +252,7 @@ fun BossBattleScreen(
               text = option,
               color = if (isSelected) SilverText else SilverMuted,
               fontSize = 12.sp,
-              fontFamily = FontFamily.Monospace,
+              fontFamily = FontFamily.SansSerif,
               lineHeight = 16.sp
             )
           }
@@ -265,7 +265,7 @@ fun BossBattleScreen(
             text = if (won) "✓ MASTERED: Correct mechanism selected (+100 PTS)" else "✗ FAILED: Revisit this concept and inspect its failure boundary.",
             color = if (won) EmeraldMastery else CrimsonAdrenal,
             fontSize = 12.sp,
-            fontFamily = FontFamily.Monospace,
+            fontFamily = FontFamily.SansSerif,
             fontWeight = FontWeight.Bold
           )
 
@@ -288,7 +288,7 @@ fun BossBattleScreen(
               text = "RELOAD STRESS TEST",
               fontSize = 11.sp,
               fontWeight = FontWeight.Bold,
-              fontFamily = FontFamily.Monospace
+              fontFamily = FontFamily.SansSerif
             )
           }
         }

@@ -69,7 +69,7 @@ fun AccountScreen(
   ) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
       Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text("SKELETON IDENTITY", color = CyanNeon, fontSize = 12.sp, fontWeight = FontWeight.Black, fontFamily = FontFamily.Monospace, letterSpacing = 1.8.sp)
+        Text("SKELETON IDENTITY", color = CyanNeon, fontSize = 12.sp, fontWeight = FontWeight.Black, fontFamily = FontFamily.SansSerif, letterSpacing = 1.8.sp)
         Text("Your name. Your progress. Your space.", color = SilverMuted, fontSize = 12.sp)
       }
       Text("BACK", color = SilverMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clickable(onClick = onBack).padding(8.dp))
@@ -87,7 +87,7 @@ fun AccountScreen(
         .border(1.dp, ObsidianBorder, RoundedCornerShape(18.dp)).padding(16.dp),
       verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-      Text("YOUR PERSONAL PROFILE", color = CyanNeon, fontSize = 9.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
+      Text("YOUR PERSONAL PROFILE", color = CyanNeon, fontSize = 9.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif)
       Text("This is the name SKELETON uses in greetings, including THE ARENA. You can use the app without creating an account.", color = SilverDim, fontSize = 11.sp, lineHeight = 16.sp)
       OutlinedTextField(
         value = name, onValueChange = { name = it.take(40); status = null },
@@ -107,9 +107,9 @@ fun AccountScreen(
         .border(1.dp, ObsidianBorder, RoundedCornerShape(18.dp)).padding(16.dp),
       verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-      Text("EMAIL ACCOUNT", color = CyanNeon, fontSize = 9.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
+      Text("EMAIL ACCOUNT", color = CyanNeon, fontSize = 9.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif)
       if (signedInEmail != null) {
-        Text("SIGNED IN", color = SilverMuted, fontSize = 9.sp, fontFamily = FontFamily.Monospace)
+        Text("SIGNED IN", color = SilverMuted, fontSize = 9.sp, fontFamily = FontFamily.SansSerif)
         Text(signedInEmail, color = SilverText, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
         Text("Your account is connected. Local learning remains available if you sign out.", color = SilverDim, fontSize = 11.sp)
         Button(onClick = onSignOut, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = ObsidianBorder, contentColor = SilverText)) {
