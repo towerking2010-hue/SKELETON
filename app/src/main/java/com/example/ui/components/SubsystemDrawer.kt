@@ -163,8 +163,8 @@ fun SubsystemDrawer(
         Spacer(modifier = Modifier.height(16.dp))
 
         Row(
-          modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
-            .background(ObsidianSurfaceElevated).border(1.dp, ObsidianBorder, RoundedCornerShape(18.dp))
+          modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(7.dp))
+            .background(ObsidianSurfaceElevated).border(1.dp, ObsidianBorder, RoundedCornerShape(7.dp))
             .padding(14.dp),
           verticalAlignment = Alignment.CenterVertically
         ) {
@@ -425,9 +425,9 @@ fun SubsystemDrawer(
       Column(
         modifier = Modifier
           .fillMaxWidth()
-          .clip(RoundedCornerShape(20.dp))
+          .clip(RoundedCornerShape(7.dp))
           .background(ObsidianSurfaceElevated)
-          .border(1.dp, ObsidianBorder, RoundedCornerShape(20.dp))
+          .border(1.dp, ObsidianBorder, RoundedCornerShape(7.dp))
           .padding(16.dp)
       ) {
         Text(
@@ -587,9 +587,9 @@ private fun SubsystemRowItem(
   Row(
     modifier = Modifier
       .fillMaxWidth()
-      .clip(RoundedCornerShape(16.dp))
+      .clip(RoundedCornerShape(6.dp))
       .background(ObsidianSurfaceElevated)
-      .border(0.8.dp, ObsidianBorder, RoundedCornerShape(16.dp))
+      .border(0.8.dp, ObsidianBorder, RoundedCornerShape(6.dp))
       .clickable { onClick() }
       .padding(14.dp)
       .testTag(testTag),
@@ -597,10 +597,10 @@ private fun SubsystemRowItem(
   ) {
     Box(
       modifier = Modifier
-        .size(38.dp)
-        .clip(CircleShape)
-        .background(accentColor.copy(alpha = 0.15f))
-        .border(1.dp, accentColor.copy(alpha = 0.4f), CircleShape),
+        .size(36.dp)
+        .clip(RoundedCornerShape(6.dp))
+        .background(accentColor.copy(alpha = 0.12f))
+        .border(1.dp, accentColor.copy(alpha = 0.4f), RoundedCornerShape(6.dp)),
       contentAlignment = Alignment.Center
     ) {
       Icon(

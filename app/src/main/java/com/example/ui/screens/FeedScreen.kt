@@ -94,7 +94,7 @@ fun FeedScreen(
     ) {
       Column {
         Text("DISCOVER", color = CyanNeon, fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, letterSpacing = 1.5.sp)
-        Text("Full lessons. Your pace.", color = SilverMuted, fontSize = 10.sp)
+        Text("Explore concepts. Build understanding.", color = SilverMuted, fontSize = 10.sp)
       }
       Text("${visibleCards.size} lessons", color = SilverDim, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
     }
@@ -103,7 +103,7 @@ fun FeedScreen(
       items(LearningSubject.values().toList(), key = { it.name }) { subject ->
         val selected = subject == selectedSubject
         Box(
-          modifier = Modifier.clip(RoundedCornerShape(18.dp))
+          modifier = Modifier.clip(RoundedCornerShape(5.dp))
             .background(if (selected) CyanNeon.copy(alpha = 0.15f) else ObsidianSurface)
             .border(1.dp, if (selected) CyanNeon else ObsidianBorder, RoundedCornerShape(18.dp))
             .clickable { selectedSubject = subject }
@@ -116,7 +116,7 @@ fun FeedScreen(
 
     if (pendingChallenge != null) {
       Column(
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(15.dp))
+        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp))
           .background(Color(0xFF191222)).border(1.dp, AmberAccent, RoundedCornerShape(15.dp)).padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(7.dp)
       ) {
@@ -126,7 +126,7 @@ fun FeedScreen(
           BasicTextField(
             value = challengeAnswerInput,
             onValueChange = { challengeAnswerInput = it },
-            modifier = Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(ObsidianSurfaceElevated).padding(10.dp).testTag("ghost_answer_input"),
+            modifier = Modifier.weight(1f).clip(RoundedCornerShape(4.dp)).background(ObsidianSurfaceElevated).padding(10.dp).testTag("ghost_answer_input"),
             textStyle = TextStyle(color = SilverText, fontSize = 12.sp),
             cursorBrush = SolidColor(AmberAccent),
             decorationBox = { inner -> Box { if (challengeAnswerInput.isBlank()) Text("Your explanation…", color = SilverDim, fontSize = 12.sp); inner() } }
@@ -142,7 +142,7 @@ fun FeedScreen(
       }
     } else {
       Row(
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(ObsidianSurface)
+        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(5.dp)).background(ObsidianSurface)
           .clickable { onTriggerGhostChallenge() }.padding(horizontal = 10.dp, vertical = 5.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
@@ -186,7 +186,7 @@ private fun DiscoveryLessonCard(
   onSave: () -> Unit
 ) {
   Column(
-    modifier = modifier.clip(RoundedCornerShape(24.dp))
+    modifier = modifier.clip(RoundedCornerShape(7.dp))
       .background(ObsidianSurface).border(1.dp, ObsidianBorder, RoundedCornerShape(24.dp))
       .padding(15.dp),
     verticalArrangement = Arrangement.SpaceBetween
@@ -196,7 +196,7 @@ private fun DiscoveryLessonCard(
         Text(card.branchDomain.uppercase(), color = CyanNeon, fontSize = 10.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, letterSpacing = 1.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
         Text("$page / $total", color = SilverDim, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
       }
-      Text(card.title, color = SilverText, fontSize = 27.sp, lineHeight = 33.sp, fontWeight = FontWeight.Bold)
+      Text(card.title, color = SilverText, fontSize = 25.sp, lineHeight = 31.sp, fontWeight = FontWeight.Bold)
       Column(
         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(ObsidianSurfaceElevated).padding(15.dp),
         verticalArrangement = Arrangement.spacedBy(7.dp)
