@@ -160,7 +160,7 @@ fun VoiceConversationScreen(currentLanguage: LanguageSetting, onBack: () -> Unit
       }
       Spacer(Modifier.width(8.dp))
       Column {
-        Text("VOICE CONVERSATION", color = CyanNeon, fontSize = 13.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
+        Text("VOICE CONVERSATION", color = CyanNeon, fontSize = 13.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif)
         Text("Android speech recognition + CORE + device TTS", color = SilverMuted, fontSize = 10.sp)
       }
     }
@@ -178,13 +178,13 @@ fun VoiceConversationScreen(currentLanguage: LanguageSetting, onBack: () -> Unit
         }
       }
       Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(ObsidianSurface).border(1.dp, ObsidianBorder, RoundedCornerShape(18.dp)).padding(14.dp)) {
-        Text("YOU", color = AmberAccent, fontSize = 10.sp, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold)
+        Text("YOU", color = AmberAccent, fontSize = 10.sp, fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(5.dp))
         Text(transcript, color = SilverText, fontSize = 13.sp, lineHeight = 18.sp)
       }
       Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(ObsidianSurfaceElevated).border(1.dp, CyanNeon.copy(alpha = .3f), RoundedCornerShape(18.dp)).padding(14.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-          Text("CORE", color = CyanNeon, fontSize = 10.sp, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold)
+          Text("CORE", color = CyanNeon, fontSize = 10.sp, fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold)
           Spacer(Modifier.weight(1f))
           if (processing) androidx.compose.material3.CircularProgressIndicator(Modifier.size(14.dp), color = CyanNeon, strokeWidth = 2.dp)
           if (reply.isNotBlank()) IconButton(onClick = { if (ttsReady) speech?.speak(reply, TextToSpeech.QUEUE_FLUSH, Bundle(), "skeleton_voice_replay") }) {
@@ -193,7 +193,7 @@ fun VoiceConversationScreen(currentLanguage: LanguageSetting, onBack: () -> Unit
         }
         Text(reply.ifBlank { "CORE's spoken reply will appear here." }, color = SilverText, fontSize = 13.sp, lineHeight = 18.sp)
       }
-      Text(status, color = SilverDim, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+      Text(status, color = SilverDim, fontSize = 10.sp, fontFamily = FontFamily.SansSerif)
     }
   }
 }

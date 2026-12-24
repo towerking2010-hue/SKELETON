@@ -177,14 +177,14 @@ fun VideoStudioScreen(
             color = PurpleAether,
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
-            fontFamily = FontFamily.Monospace,
+            fontFamily = FontFamily.SansSerif,
             letterSpacing = 1.sp
           )
           Text(
             text = "No video rendering service enabled · zero-billing mode",
             color = SilverMuted,
             fontSize = 9.sp,
-            fontFamily = FontFamily.Monospace
+            fontFamily = FontFamily.SansSerif
           )
         }
       }
@@ -228,7 +228,7 @@ fun VideoStudioScreen(
                 color = if (isSelected) PurpleAether else SilverText,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
-                fontFamily = FontFamily.Monospace
+                fontFamily = FontFamily.SansSerif
               )
             }
           }
@@ -252,7 +252,7 @@ fun VideoStudioScreen(
           text = "ASPECT RATIO:",
           color = SilverMuted,
           fontSize = 10.sp,
-          fontFamily = FontFamily.Monospace,
+          fontFamily = FontFamily.SansSerif,
           fontWeight = FontWeight.Bold,
           modifier = Modifier.padding(start = 6.dp)
         )
@@ -273,7 +273,7 @@ fun VideoStudioScreen(
                 text = ratio.label,
                 color = if (isSelected) CyanNeon else SilverMuted,
                 fontSize = 11.sp,
-                fontFamily = FontFamily.Monospace,
+                fontFamily = FontFamily.SansSerif,
                 fontWeight = FontWeight.Bold
               )
             }
@@ -357,7 +357,7 @@ fun VideoStudioScreen(
                 text = "PREVIEW MOCKUP · NOT A RENDER",
                 color = PurpleAether,
                 fontSize = 9.sp,
-                fontFamily = FontFamily.Monospace,
+                fontFamily = FontFamily.SansSerif,
                 fontWeight = FontWeight.Bold
               )
             }
@@ -373,7 +373,7 @@ fun VideoStudioScreen(
                 text = "${aspectRatio.ratioString} // 60 FPS",
                 color = CyanNeon,
                 fontSize = 9.sp,
-                fontFamily = FontFamily.Monospace
+                fontFamily = FontFamily.SansSerif
               )
             }
           }
@@ -419,7 +419,7 @@ fun VideoStudioScreen(
               text = "${(timelineProgress * 6.0).toInt()}s / 6s",
               color = SilverMuted,
               fontSize = 9.sp,
-              fontFamily = FontFamily.Monospace
+              fontFamily = FontFamily.SansSerif
             )
           }
         }
@@ -455,7 +455,7 @@ fun VideoStudioScreen(
                 text = "SOURCE PHOTO FOR ANIMATION",
                 color = AmberAccent,
                 fontSize = 10.sp,
-                fontFamily = FontFamily.Monospace,
+                fontFamily = FontFamily.SansSerif,
                 fontWeight = FontWeight.Bold
               )
             }
@@ -466,7 +466,7 @@ fun VideoStudioScreen(
                 .background(EmeraldMastery.copy(alpha = 0.15f))
                 .padding(horizontal = 8.dp, vertical = 2.dp)
             ) {
-              Text(text = "ATTACHED", color = EmeraldMastery, fontSize = 9.sp, fontFamily = FontFamily.Monospace)
+              Text(text = "ATTACHED", color = EmeraldMastery, fontSize = 9.sp, fontFamily = FontFamily.SansSerif)
             }
           }
 
@@ -475,7 +475,7 @@ fun VideoStudioScreen(
             text = uploadedPhotoLabel,
             color = SilverText,
             fontSize = 12.sp,
-            fontFamily = FontFamily.Monospace
+            fontFamily = FontFamily.SansSerif
           )
         }
 
@@ -487,7 +487,7 @@ fun VideoStudioScreen(
         text = "PROMPT MOTION PRESETS",
         color = SilverMuted,
         fontSize = 9.sp,
-        fontFamily = FontFamily.Monospace,
+        fontFamily = FontFamily.SansSerif,
         letterSpacing = 1.sp
       )
 
@@ -510,7 +510,7 @@ fun VideoStudioScreen(
               text = preset,
               color = SilverMuted,
               fontSize = 10.sp,
-              fontFamily = FontFamily.Monospace
+              fontFamily = FontFamily.SansSerif
             )
           }
         }
@@ -531,7 +531,7 @@ fun VideoStudioScreen(
           text = if (currentTab == VideoStudioTab.TEXT_TO_VIDEO) "CINEMATOGRAPHIC PROMPT" else "MOTION & ANIMATION DYNAMICS",
           color = CyanNeon,
           fontSize = 10.sp,
-          fontFamily = FontFamily.Monospace,
+          fontFamily = FontFamily.SansSerif,
           fontWeight = FontWeight.Bold
         )
 
@@ -547,7 +547,7 @@ fun VideoStudioScreen(
           textStyle = TextStyle(
             color = SilverText,
             fontSize = 13.sp,
-            fontFamily = FontFamily.Monospace,
+            fontFamily = FontFamily.SansSerif,
             lineHeight = 18.sp
           ),
           cursorBrush = SolidColor(PurpleAether)
@@ -566,7 +566,7 @@ fun VideoStudioScreen(
       ) {
         Icon(imageVector = Icons.Filled.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
         Spacer(modifier = Modifier.width(6.dp))
-        Text("VIDEO RENDERING DISABLED · ZERO BILLING", fontWeight = FontWeight.Bold, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
+        Text("VIDEO RENDERING DISABLED · ZERO BILLING", fontWeight = FontWeight.Bold, fontSize = 11.sp, fontFamily = FontFamily.SansSerif)
       }
 
       // Result Feedback Box
@@ -585,7 +585,7 @@ fun VideoStudioScreen(
               text = "RENDER STATUS [${aspectRatio.ratioString}]",
               color = PurpleAether,
               fontSize = 10.sp,
-              fontFamily = FontFamily.Monospace,
+              fontFamily = FontFamily.SansSerif,
               fontWeight = FontWeight.Bold
             )
             Spacer(modifier = Modifier.height(6.dp))
