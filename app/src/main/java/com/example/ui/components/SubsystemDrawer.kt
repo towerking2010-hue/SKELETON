@@ -105,7 +105,7 @@ fun SubsystemDrawer(
     sheetState = sheetState,
     containerColor = ObsidianSurface,
     contentColor = SilverText,
-    shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
+    shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp),
     modifier = modifier.testTag("subsystem_modal_sheet")
   ) {
       val scrollState = rememberScrollState()
@@ -126,15 +126,15 @@ fun SubsystemDrawer(
         ) {
           Column {
             Text(
-              text = "SUBSYSTEM ENGINES",
+              text = "Explore SKELETON",
               color = CyanNeon,
               fontSize = 12.sp,
-              fontFamily = FontFamily.Monospace,
-              letterSpacing = 2.sp,
+              fontFamily = FontFamily.SansSerif,
+              letterSpacing = 0.2.sp,
               fontWeight = FontWeight.Bold
             )
             Text(
-              text = "SKELETON Cognitive Core",
+              text = "Your learning space",
               color = SilverMuted,
               fontSize = 13.sp
             )
@@ -163,8 +163,8 @@ fun SubsystemDrawer(
         Spacer(modifier = Modifier.height(16.dp))
 
         Row(
-          modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
-            .background(ObsidianSurfaceElevated).border(1.dp, ObsidianBorder, RoundedCornerShape(18.dp))
+          modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(7.dp))
+            .background(ObsidianSurfaceElevated).border(1.dp, ObsidianBorder, RoundedCornerShape(7.dp))
             .padding(14.dp),
           verticalAlignment = Alignment.CenterVertically
         ) {
@@ -187,9 +187,9 @@ fun SubsystemDrawer(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        DrawerSectionHeader("ACCOUNT")
+        DrawerSectionHeader("Account")
         SubsystemRowItem(
-          title = "SKELETON IDENTITY",
+          title = "Your profile",
           description = "Your name, email account and personal progress",
           icon = Icons.Filled.Person,
           accentColor = CyanNeon,
@@ -199,10 +199,10 @@ fun SubsystemDrawer(
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        DrawerSectionHeader("LEARN & RESEARCH")
+        DrawerSectionHeader("Learn & research")
         // Research Desk: free public bibliographic metadata, no model inference.
         SubsystemRowItem(
-          title = "MODE [RESEARCH DESK]",
+          title = "Research Desk",
           description = "Search open scholarly records and inspect original sources",
           icon = Icons.Filled.TravelExplore,
           accentColor = CyanNeon,
@@ -213,7 +213,7 @@ fun SubsystemDrawer(
         if (arenaEnabled) {
           Spacer(modifier = Modifier.height(10.dp))
           SubsystemRowItem(
-            title = "MODE [THE ARENA]",
+            title = "The Arena",
             description = "Optional offline game: trials, strategy campaigns and XP ranks",
             icon = Icons.Filled.FlashOn,
             accentColor = AmberAccent,
@@ -226,7 +226,7 @@ fun SubsystemDrawer(
 
         // Tool: MODE [BIOSCIENCE LAB]
         SubsystemRowItem(
-          title = "MODE [BIOSCIENCE LAB]",
+          title = "Bioscience Lab",
           description = "Curated bioscience lessons and mechanism-focused study",
           icon = Icons.Filled.Science,
           accentColor = EmeraldMastery,
@@ -239,7 +239,7 @@ fun SubsystemDrawer(
         DrawerSectionHeader("CAPTURE & MEDIA")
         // Tool: MODE [VOICE CONVERSATION]
         SubsystemRowItem(
-          title = "MODE [VOICE CONVERSATION]",
+          title = "Voice Conversation",
           description = "On-device speech input, CORE replies and device text-to-speech",
           icon = Icons.Filled.RecordVoiceOver,
           accentColor = CyanNeon,
@@ -287,7 +287,7 @@ fun SubsystemDrawer(
 
         // Tool: MODE [SEARCH & MAPS GROUNDING]
         SubsystemRowItem(
-          title = "MODE [SEARCH & MAPS GROUNDING]",
+          title = "Search & Maps",
           description = "Not active in the $0 offline-first build",
           icon = Icons.Filled.TravelExplore,
           accentColor = CyanNeon,
@@ -300,7 +300,7 @@ fun SubsystemDrawer(
         DrawerSectionHeader("KNOWLEDGE TOOLS")
         // Tool 1: MODE [YGGDRASIL / ATTRACTOR_GRAPH]
         SubsystemRowItem(
-          title = "MODE [YGGDRASIL / GRAPH]",
+          title = "Yggdrasil · Knowledge Graph",
           description = "Explore saved concepts and their cross-links",
           icon = Icons.Filled.AltRoute,
           accentColor = CyanNeon,
@@ -312,7 +312,7 @@ fun SubsystemDrawer(
 
         // Tool 2: MODE [CONCEPT_COLLIDER]
         SubsystemRowItem(
-          title = "MODE [CONCEPT_COLLIDER]",
+          title = "Connect Ideas",
           description = "Combine two saved concepts into one synthesis card",
           icon = Icons.Filled.AutoAwesome,
           accentColor = AmberAccent,
@@ -324,7 +324,7 @@ fun SubsystemDrawer(
 
         // Tool 3: MODE [GHOST_SNIPER_OCR]
         SubsystemRowItem(
-          title = "MODE [GHOST_SNIPER_OCR]",
+          title = "Scan Text",
           description = "Camera or photo OCR; Latin-script recognition",
           icon = Icons.Filled.CameraAlt,
           accentColor = EmeraldMastery,
@@ -337,7 +337,7 @@ fun SubsystemDrawer(
         DrawerSectionHeader("PRACTICE & MEMORY")
         // Tool 4: MODE [SPACED_REPETITION_ENGINE]
         SubsystemRowItem(
-          title = "MODE [SPACED_REPETITION]",
+          title = "Spaced Review",
           description = "3 / 7 / 14 / 30-day review intervals with retry",
           icon = Icons.Filled.QueryBuilder,
           accentColor = Color(0xFFA78BFA),
@@ -349,7 +349,7 @@ fun SubsystemDrawer(
 
         // Tool 5: MODE [BOSS_BATTLE]
         SubsystemRowItem(
-          title = "MODE [BOSS_BATTLE]",
+          title = "Recall Challenge",
           description = "Recall challenges generated from your learning vault",
           icon = Icons.Filled.Shield,
           accentColor = CrimsonAdrenal,
@@ -361,7 +361,7 @@ fun SubsystemDrawer(
 
         // Tool 6: MODE [AR_LENS]
         SubsystemRowItem(
-          title = "MODE [AR_LENS]",
+          title = "AR Lens",
           description = "Live camera text recognition and Vault capture; no object recognition",
           icon = Icons.Filled.CenterFocusStrong,
           accentColor = CyanNeon,
@@ -374,7 +374,7 @@ fun SubsystemDrawer(
         DrawerSectionHeader("AUDIO & LANGUAGE")
         // Tool 7: MODE [AUDIOBOOK_CAPTION_ENGINE]
         SubsystemRowItem(
-          title = "MODE [AUDIOBOOK_CAPTION]",
+          title = "Audiobook & Reading",
           description = "Read TXT, EPUB and text-based PDF with sentence highlighting",
           icon = Icons.Filled.MenuBook,
           accentColor = AmberAccent,
@@ -386,7 +386,7 @@ fun SubsystemDrawer(
 
         // Tool 8: MODE [DREAM_STATE_ENGINE]
         SubsystemRowItem(
-          title = "MODE [DREAM_STATE_ENGINE]",
+          title = "Dream State",
           description = "10-minute review briefing narrated with device text-to-speech",
           icon = Icons.Filled.Bedtime,
           accentColor = Color(0xFFA78BFA),
@@ -398,7 +398,7 @@ fun SubsystemDrawer(
 
         // Tool 9: MODE [LANGUAGE_TEACHER]
         SubsystemRowItem(
-          title = "MODE [LANGUAGE_TEACHER]",
+          title = "FluentPath",
           description = "Language drills and device pronunciation where voices are installed",
           icon = Icons.Filled.School,
           accentColor = EmeraldMastery,
@@ -410,7 +410,7 @@ fun SubsystemDrawer(
 
         // Tool 10: MODE [GMAIL_VAULT_MAILER]
         SubsystemRowItem(
-          title = "MODE [GMAIL_VAULT_MAILER]",
+          title = "Library Digest",
           description = "Prepare a digest email draft for you to review and send",
           icon = Icons.Filled.Email,
           accentColor = CyanNeon,
@@ -425,16 +425,16 @@ fun SubsystemDrawer(
       Column(
         modifier = Modifier
           .fillMaxWidth()
-          .clip(RoundedCornerShape(20.dp))
+          .clip(RoundedCornerShape(7.dp))
           .background(ObsidianSurfaceElevated)
-          .border(1.dp, ObsidianBorder, RoundedCornerShape(20.dp))
+          .border(1.dp, ObsidianBorder, RoundedCornerShape(7.dp))
           .padding(16.dp)
       ) {
         Text(
           text = "PERSONALIZE SKELETON",
           color = SilverMuted,
           fontSize = 10.sp,
-          fontFamily = FontFamily.Monospace,
+          fontFamily = FontFamily.SansSerif,
           letterSpacing = 1.sp
         )
 
@@ -447,7 +447,7 @@ fun SubsystemDrawer(
           verticalAlignment = Alignment.CenterVertically
         ) {
           Column(Modifier.weight(1f)) {
-            Text("FEATURE [THE ARENA]", color = if (arenaEnabled) AmberAccent else SilverText, fontSize = 13.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
+            Text("FEATURE [THE ARENA]", color = if (arenaEnabled) AmberAccent else SilverText, fontSize = 13.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif)
             Text("Personal skill arena · private profile · offline", color = SilverDim, fontSize = 11.sp)
           }
           Switch(
@@ -472,7 +472,7 @@ fun SubsystemDrawer(
               color = SilverText,
               fontSize = 13.sp,
               fontWeight = FontWeight.Bold,
-              fontFamily = FontFamily.Monospace
+              fontFamily = FontFamily.SansSerif
             )
             Text(
               text = "Strip buzzwords, corporate fluff & AI padding",
@@ -505,7 +505,7 @@ fun SubsystemDrawer(
               color = if (adrenalMode) CrimsonAdrenal else SilverText,
               fontSize = 13.sp,
               fontWeight = FontWeight.Bold,
-              fontFamily = FontFamily.Monospace
+              fontFamily = FontFamily.SansSerif
             )
             Text(
               text = "Hyper-contrast HUD, 0ms latency display",
@@ -531,7 +531,7 @@ fun SubsystemDrawer(
           text = "SYSTEM UI LANGUAGE SETTING",
           color = SilverMuted,
           fontSize = 10.sp,
-          fontFamily = FontFamily.Monospace,
+          fontFamily = FontFamily.SansSerif,
           letterSpacing = 1.sp
         )
 
@@ -569,7 +569,7 @@ private fun DrawerSectionHeader(title: String) {
     color = CyanNeon,
     fontSize = 10.sp,
     fontWeight = FontWeight.Bold,
-    fontFamily = FontFamily.Monospace,
+    fontFamily = FontFamily.SansSerif,
     letterSpacing = 1.5.sp,
     modifier = Modifier.padding(top = 14.dp, bottom = 2.dp)
   )
@@ -587,9 +587,9 @@ private fun SubsystemRowItem(
   Row(
     modifier = Modifier
       .fillMaxWidth()
-      .clip(RoundedCornerShape(16.dp))
+      .clip(RoundedCornerShape(9.dp))
       .background(ObsidianSurfaceElevated)
-      .border(0.8.dp, ObsidianBorder, RoundedCornerShape(16.dp))
+      .border(0.8.dp, ObsidianBorder, RoundedCornerShape(9.dp))
       .clickable { onClick() }
       .padding(14.dp)
       .testTag(testTag),
@@ -597,10 +597,10 @@ private fun SubsystemRowItem(
   ) {
     Box(
       modifier = Modifier
-        .size(38.dp)
-        .clip(CircleShape)
-        .background(accentColor.copy(alpha = 0.15f))
-        .border(1.dp, accentColor.copy(alpha = 0.4f), CircleShape),
+        .size(36.dp)
+        .clip(RoundedCornerShape(9.dp))
+        .background(accentColor.copy(alpha = 0.12f))
+        .border(1.dp, accentColor.copy(alpha = 0.4f), RoundedCornerShape(9.dp)),
       contentAlignment = Alignment.Center
     ) {
       Icon(
@@ -619,7 +619,7 @@ private fun SubsystemRowItem(
         color = SilverText,
         fontSize = 13.sp,
         fontWeight = FontWeight.Bold,
-        fontFamily = FontFamily.Monospace
+        fontFamily = FontFamily.SansSerif
       )
       Text(
         text = description,
@@ -664,7 +664,7 @@ private fun LanguageOptionButton(
       color = if (selected) CyanNeon else SilverMuted,
       fontSize = 11.sp,
       fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-      fontFamily = FontFamily.Monospace
+      fontFamily = FontFamily.SansSerif
     )
   }
 }

@@ -72,9 +72,9 @@ fun SavedVaultScreen(
       Row(
         modifier = Modifier
           .fillMaxWidth()
-          .clip(RoundedCornerShape(20.dp))
+          .clip(RoundedCornerShape(9.dp))
           .background(ObsidianSurface)
-          .border(1.dp, AmberAccent.copy(alpha = 0.5f), RoundedCornerShape(20.dp))
+          .border(1.dp, AmberAccent.copy(alpha = 0.5f), RoundedCornerShape(9.dp))
           .padding(16.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
@@ -89,7 +89,7 @@ fun SavedVaultScreen(
             )
             Spacer(modifier = Modifier.width(6.dp))
             Text(
-              text = if (currentLanguage == LanguageSetting.SINHALA) "SAVED VAULT" else "SAVED VAULT",
+              text = if (currentLanguage == LanguageSetting.SINHALA) "YOUR LIBRARY" else "YOUR LIBRARY",
               color = AmberAccent,
               fontSize = 13.sp,
               fontWeight = FontWeight.Bold,
@@ -99,7 +99,7 @@ fun SavedVaultScreen(
           }
           Spacer(modifier = Modifier.height(4.dp))
           Text(
-            text = "${savedCards.size} ${if (currentLanguage == LanguageSetting.SINHALA) "ස්ථීර ඥාන ඛණ්ඩ" else "permanent cognitive nodes"}",
+            text = "${savedCards.size} ${if (currentLanguage == LanguageSetting.SINHALA) "සුරැකි අදහස්" else "saved ideas"}",
             color = SilverMuted,
             fontSize = 12.sp
           )
@@ -121,7 +121,7 @@ fun SavedVaultScreen(
           )
           Spacer(modifier = Modifier.width(6.dp))
           Text(
-            text = "Collide",
+            text = "Connect ideas",
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
             fontFamily = FontFamily.Monospace
@@ -140,7 +140,7 @@ fun SavedVaultScreen(
         ) {
           Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
-              text = "Vault is empty",
+              text = "Your library starts here",
               color = SilverDim,
               fontSize = 14.sp,
               fontFamily = FontFamily.Monospace
@@ -150,7 +150,7 @@ fun SavedVaultScreen(
               text = if (currentLanguage == LanguageSetting.SINHALA)
                 "Feed එකෙන් වැදගත් cards bookmark කරන්න"
               else
-                "Bookmark high-leverage cards from Feed",
+                "Save ideas from Discover to find them here.",
               color = SilverMuted,
               fontSize = 12.sp
             )

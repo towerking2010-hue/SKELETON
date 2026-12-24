@@ -138,21 +138,21 @@ fun CoreScreen(
         val isSelected = tier == selectedModelTier
         Box(
           modifier = Modifier
-            .clip(RoundedCornerShape(12.dp))
-            .background(if (isSelected) CyanNeon.copy(alpha = 0.2f) else ObsidianSurfaceElevated)
-            .border(0.8.dp, if (isSelected) CyanNeon else ObsidianBorder, RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(9.dp))
+            .background(if (isSelected) CyanNeon.copy(alpha = 0.14f) else ObsidianSurfaceElevated)
+            .border(0.8.dp, if (isSelected) CyanNeon else ObsidianBorder, RoundedCornerShape(9.dp))
             .clickable { onSelectModelTier(tier) }
             .padding(horizontal = 8.dp, vertical = 4.dp)
         ) {
           Text(
             text = when (tier) {
-              com.example.engine.ai.ModelTier.FAST -> "FAST"
-              com.example.engine.ai.ModelTier.GENERAL -> "STANDARD"
-              com.example.engine.ai.ModelTier.REASONING -> "DEEP REASONING"
+              com.example.engine.ai.ModelTier.FAST -> "QUICK"
+              com.example.engine.ai.ModelTier.GENERAL -> "BALANCED"
+              com.example.engine.ai.ModelTier.REASONING -> "DEEP"
             },
             color = if (isSelected) CyanNeon else SilverMuted,
             fontSize = 10.sp,
-            fontFamily = FontFamily.Monospace,
+            fontFamily = FontFamily.SansSerif,
             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
           )
         }
@@ -169,9 +169,9 @@ fun CoreScreen(
       items(quickPrompts) { prompt ->
         Box(
           modifier = Modifier
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(9.dp))
             .background(ObsidianSurfaceElevated)
-            .border(0.8.dp, ObsidianBorder, RoundedCornerShape(16.dp))
+            .border(0.8.dp, ObsidianBorder, RoundedCornerShape(9.dp))
             .clickable { onSendMessage(prompt) }
             .padding(horizontal = 12.dp, vertical = 6.dp)
         ) {
@@ -179,7 +179,7 @@ fun CoreScreen(
             text = prompt,
             color = SilverMuted,
             fontSize = 11.sp,
-            fontFamily = FontFamily.Monospace
+            fontFamily = FontFamily.SansSerif
           )
         }
       }
@@ -217,10 +217,10 @@ fun CoreScreen(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-              text = if (currentLanguage == LanguageSetting.SINHALA) "CORE synthesizing..." else "CORE synthesizing...",
+              text = if (currentLanguage == LanguageSetting.SINHALA) "Putting the idea together…" else "Putting the idea together…",
               color = SilverDim,
               fontSize = 12.sp,
-              fontFamily = FontFamily.Monospace
+              fontFamily = FontFamily.SansSerif
             )
           }
         }
@@ -232,9 +232,9 @@ fun CoreScreen(
       modifier = Modifier
         .fillMaxWidth()
         .padding(horizontal = 16.dp, vertical = 8.dp)
-        .clip(RoundedCornerShape(24.dp))
+        .clip(RoundedCornerShape(7.dp))
         .background(ObsidianSurfaceElevated)
-        .border(1.dp, ObsidianBorder, RoundedCornerShape(24.dp))
+        .border(1.dp, ObsidianBorder, RoundedCornerShape(7.dp))
         .padding(horizontal = 14.dp, vertical = 6.dp),
       verticalAlignment = Alignment.CenterVertically
     ) {
@@ -301,96 +301,64 @@ private fun CoreMessageBubble(
   val cleanText = remember(message.text, cringeFilterEnabled) {
     SkeletonCognitiveEngine.applyCringeFilter(message.text, cringeFilterEnabled)
   }
-
   Column(
-    modifier = Modifier.fillMaxWidth(),
+    modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp),
     horizontalAlignment = if (isUser) Alignment.End else Alignment.Start
   ) {
-    Box(
-      modifier = Modifier
-        .clip(
-          RoundedCornerShape(
-            topStart = 20.dp,
-            topEnd = 20.dp,
-            bottomStart = if (isUser) 20.dp else 4.dp,
-            bottomEnd = if (isUser) 4.dp else 20.dp
-          )
-        )
-        .background(if (isUser) Color(0xFF1E293B) else ObsidianSurface)
-        .border(
-          0.8.dp,
-          if (isUser) ObsidianBorderLight else ObsidianBorder,
-          RoundedCornerShape(
-            topStart = 20.dp,
-            topEnd = 20.dp,
-            bottomStart = if (isUser) 20.dp else 4.dp,
-            bottomEnd = if (isUser) 4.dp else 20.dp
-          )
-        )
-        .padding(horizontal = 16.dp, vertical = 12.dp)
-    ) {
-      Text(
-        text = cleanText,
-        color = SilverText,
-        fontSize = 14.sp,
-        lineHeight = 20.sp
-      )
+    Text(
+      text = if (isUser) "YOU" else "CORE",
+      color = if (isUser) SilverDim else CyanNeon,
+      fontSize = 8.sp,
+      fontWeight = FontWeight.Bold,
+      fontFamily = FontFamily.SansSerif,
+      letterSpacing = 1.2.sp,
+      modifier = Modifier.padding(bottom = 5.dp, start = if (isUser) 0.dp else 10.dp, end = if (isUser) 10.dp else 0.dp)
+    )
+    if (isUser) {
+      Box(
+        modifier = Modifier.clip(RoundedCornerShape(6.dp))
+          .background(Color(0xFF14232D))
+          .border(1.dp, ObsidianBorderLight, RoundedCornerShape(6.dp))
+          .padding(horizontal = 13.dp, vertical = 10.dp)
+      ) { Text(cleanText, color = SilverText, fontSize = 14.sp, lineHeight = 21.sp) }
+    } else {
+      Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+        Box(Modifier.padding(top = 2.dp).width(2.dp).height(42.dp).background(CyanNeon.copy(alpha = 0.75f)))
+        Column(Modifier.weight(1f).padding(start = 10.dp)) {
+          Text(cleanText, color = SilverText, fontSize = 14.sp, lineHeight = 22.sp)
+        }
+      }
     }
-
-    // Feed Sync Protocol Button
     if (!isUser && message.feedSyncTopic != null) {
       Spacer(modifier = Modifier.height(8.dp))
       if (message.feedSyncAdded) {
         Row(
-          modifier = Modifier
-            .clip(RoundedCornerShape(12.dp))
-            .background(EmeraldMastery.copy(alpha = 0.15f))
-            .border(0.8.dp, EmeraldMastery, RoundedCornerShape(12.dp))
-            .padding(horizontal = 10.dp, vertical = 4.dp),
+          modifier = Modifier.clip(RoundedCornerShape(9.dp))
+            .background(EmeraldMastery.copy(alpha = 0.10f))
+            .border(0.8.dp, EmeraldMastery.copy(alpha = 0.65f), RoundedCornerShape(9.dp))
+            .padding(horizontal = 10.dp, vertical = 5.dp),
           verticalAlignment = Alignment.CenterVertically
         ) {
-          Icon(
-            imageVector = Icons.Filled.Check,
-            contentDescription = null,
-            tint = EmeraldMastery,
-            modifier = Modifier.size(14.dp)
-          )
-          Spacer(modifier = Modifier.width(4.dp))
+          Icon(Icons.Filled.Check, contentDescription = null, tint = EmeraldMastery, modifier = Modifier.size(14.dp))
+          Spacer(modifier = Modifier.width(5.dp))
           Text(
-            text = if (currentLanguage == LanguageSetting.SINHALA)
-              "[FEED SYNC]: Feed එකට එකතු කරන ලදී ✓"
-            else
-              "[FEED SYNC]: Synced to Feed ✓",
-            color = EmeraldMastery,
-            fontSize = 11.sp,
-            fontFamily = FontFamily.Monospace,
-            fontWeight = FontWeight.Bold
+            if (currentLanguage == LanguageSetting.SINHALA) "Feed එකට එකතු කරන ලදී ✓" else "SYNCED TO FEED ✓",
+            color = EmeraldMastery, fontSize = 9.sp, fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold
           )
         }
       } else {
         ElevatedButton(
           onClick = { onAcceptFeedSync(message.feedSyncTopic) },
-          colors = ButtonDefaults.elevatedButtonColors(
-            containerColor = AmberAccent,
-            contentColor = ObsidianBg
-          ),
-          shape = RoundedCornerShape(12.dp),
+          colors = ButtonDefaults.elevatedButtonColors(containerColor = AmberAccent, contentColor = ObsidianBg),
+          shape = RoundedCornerShape(9.dp),
           modifier = Modifier.testTag("feed_sync_accept_button")
         ) {
-          Icon(
-            imageVector = Icons.Filled.Add,
-            contentDescription = null,
-            modifier = Modifier.size(14.dp)
-          )
+          Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(14.dp))
           Spacer(modifier = Modifier.width(6.dp))
           Text(
-            text = if (currentLanguage == LanguageSetting.SINHALA)
-              "Feed එකට එක්කරන්න [${message.feedSyncTopic}]"
-            else
-              "Add [${message.feedSyncTopic}] to Feed",
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Bold,
-            fontFamily = FontFamily.Monospace
+            if (currentLanguage == LanguageSetting.SINHALA) "Feed එකට එක්කරන්න [${message.feedSyncTopic}]"
+            else "ADD TO FEED  /  ${message.feedSyncTopic}",
+            fontSize = 10.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif
           )
         }
       }

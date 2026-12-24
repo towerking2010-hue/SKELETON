@@ -210,7 +210,7 @@ fun DreamStateEngineScreen(
             text = "DREAM STATE // CONSOLIDATION",
             color = PurpleAether,
             fontSize = 11.sp,
-            fontFamily = FontFamily.Monospace,
+            fontFamily = FontFamily.SansSerif,
             fontWeight = FontWeight.Bold,
             letterSpacing = 1.sp
           )
@@ -243,14 +243,14 @@ fun DreamStateEngineScreen(
             text = "TARGET: DASUN'S HARDEST 5 CONCEPTS",
             color = PurpleAether,
             fontSize = 10.sp,
-            fontFamily = FontFamily.Monospace,
+            fontFamily = FontFamily.SansSerif,
             fontWeight = FontWeight.Bold
           )
           Text(
             text = "${consolidationNodes.size} NODES QUEUED",
             color = SilverMuted,
             fontSize = 9.sp,
-            fontFamily = FontFamily.Monospace
+            fontFamily = FontFamily.SansSerif
           )
         }
         Spacer(modifier = Modifier.height(4.dp))
@@ -335,7 +335,7 @@ fun DreamStateEngineScreen(
               text = "${activeMode.title}: ${activeMode.freq}",
               color = SilverText,
               fontSize = 11.sp,
-              fontFamily = FontFamily.Monospace,
+              fontFamily = FontFamily.SansSerif,
               fontWeight = FontWeight.Bold
             )
           }
@@ -368,14 +368,14 @@ fun DreamStateEngineScreen(
                   text = "[NODE ${activeNodeIndex + 1}/${consolidationNodes.size}]: ${activeCard.branchDomain}",
                   color = PurpleAether,
                   fontSize = 10.sp,
-                  fontFamily = FontFamily.Monospace,
+                  fontFamily = FontFamily.SansSerif,
                   fontWeight = FontWeight.Bold
                 )
                 Text(
                   text = "REVIEW BRIEFING",
                   color = EmeraldMastery,
                   fontSize = 9.sp,
-                  fontFamily = FontFamily.Monospace
+                  fontFamily = FontFamily.SansSerif
                 )
               }
 
@@ -394,7 +394,7 @@ fun DreamStateEngineScreen(
                 text = "KEY QUESTION",
                 color = AmberAccent,
                 fontSize = 9.sp,
-                fontFamily = FontFamily.Monospace,
+                fontFamily = FontFamily.SansSerif,
                 fontWeight = FontWeight.Bold
               )
               Text(
@@ -410,14 +410,14 @@ fun DreamStateEngineScreen(
                 text = "CORE MECHANISM",
                 color = CyanNeon,
                 fontSize = 9.sp,
-                fontFamily = FontFamily.Monospace,
+                fontFamily = FontFamily.SansSerif,
                 fontWeight = FontWeight.Bold
               )
               Text(
                 text = activeCard.skeleton,
                 color = SilverMuted,
                 fontSize = 12.sp,
-                fontFamily = FontFamily.Monospace,
+                fontFamily = FontFamily.SansSerif,
                 lineHeight = 16.sp
               )
             }
@@ -446,7 +446,7 @@ fun DreamStateEngineScreen(
               text = "No review cards are queued yet. Add and review concepts to populate Dream State.",
               color = SilverMuted,
               fontSize = 12.sp,
-              fontFamily = FontFamily.Monospace
+              fontFamily = FontFamily.SansSerif
             )
           }
         }
@@ -454,7 +454,7 @@ fun DreamStateEngineScreen(
 
       Spacer(modifier = Modifier.height(12.dp))
 
-      Text(voiceStatus, color = SilverMuted, fontSize = 9.sp, fontFamily = FontFamily.Monospace)
+      Text(voiceStatus, color = SilverMuted, fontSize = 9.sp, fontFamily = FontFamily.SansSerif)
       // 4. Timer, Mode Selector & Play Control
       Row(
         modifier = Modifier.fillMaxWidth(),
@@ -481,7 +481,7 @@ fun DreamStateEngineScreen(
                 text = mode.freq,
                 color = if (isSelected) PurpleAether else SilverMuted,
                 fontSize = 10.sp,
-                fontFamily = FontFamily.Monospace,
+                fontFamily = FontFamily.SansSerif,
                 fontWeight = FontWeight.Bold
               )
             }
@@ -503,7 +503,7 @@ fun DreamStateEngineScreen(
             text = String.format("%02d:%02d", minutes, seconds),
             color = SilverText,
             fontSize = 13.sp,
-            fontFamily = FontFamily.Monospace,
+            fontFamily = FontFamily.SansSerif,
             fontWeight = FontWeight.Bold
           )
         }

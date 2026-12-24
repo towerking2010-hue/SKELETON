@@ -88,7 +88,7 @@ fun BioscienceScreen(
           color = EmeraldMastery,
           fontSize = 13.sp,
           fontWeight = FontWeight.Bold,
-          fontFamily = FontFamily.Monospace,
+          fontFamily = FontFamily.SansSerif,
           letterSpacing = 1.sp
         )
         Text(
@@ -123,7 +123,7 @@ fun BioscienceScreen(
               text = "ADVANCED BIOLOGICAL COGNITIVE MODULE",
               color = EmeraldMastery,
               fontSize = 11.sp,
-              fontFamily = FontFamily.Monospace,
+              fontFamily = FontFamily.SansSerif,
               fontWeight = FontWeight.Bold
             )
           }

@@ -159,17 +159,17 @@ fun DeepDiveScreen(
 
       Column(modifier = Modifier.weight(1f)) {
         Text(
-          text = "DEEPDIVE: ${card.title}",
+          text = "${card.title}",
           color = SilverText,
           fontSize = 15.sp,
           fontWeight = FontWeight.Bold,
           maxLines = 1
         )
         Text(
-          text = "[ISOLATED THREAD: ${card.branchDomain}]",
+          text = "${card.branchDomain} · EXPLORE FURTHER",
           color = CyanNeon,
           fontSize = 10.sp,
-          fontFamily = FontFamily.Monospace
+          fontFamily = FontFamily.SansSerif
         )
       }
     }
@@ -184,9 +184,9 @@ fun DeepDiveScreen(
       items(probeChips) { chip ->
         Box(
           modifier = Modifier
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(20.dp))
             .background(ObsidianSurfaceElevated)
-            .border(0.8.dp, ObsidianBorder, RoundedCornerShape(14.dp))
+            .border(0.8.dp, ObsidianBorder, RoundedCornerShape(20.dp))
             .clickable { onSendMessage(chip) }
             .padding(horizontal = 12.dp, vertical = 6.dp)
         ) {
@@ -194,7 +194,7 @@ fun DeepDiveScreen(
             text = chip,
             color = SilverMuted,
             fontSize = 11.sp,
-            fontFamily = FontFamily.Monospace
+            fontFamily = FontFamily.SansSerif
           )
         }
       }
@@ -215,16 +215,16 @@ fun DeepDiveScreen(
         Column(
           modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(9.dp))
             .background(Color(0xFF0D0D14))
-            .border(1.dp, CyanNeon.copy(alpha = 0.3f), RoundedCornerShape(20.dp))
+            .border(1.dp, CyanNeon.copy(alpha = 0.3f), RoundedCornerShape(9.dp))
             .padding(14.dp)
         ) {
           Text(
-            text = "ORIGINAL SKELETON ANCHOR",
+            text = "THE STARTING IDEA",
             color = CyanNeon,
             fontSize = 10.sp,
-            fontFamily = FontFamily.Monospace,
+            fontFamily = FontFamily.SansSerif,
             fontWeight = FontWeight.Bold,
             letterSpacing = 1.sp
           )
@@ -233,7 +233,7 @@ fun DeepDiveScreen(
             text = card.skeleton,
             color = SilverText,
             fontSize = 12.sp,
-            fontFamily = FontFamily.Monospace,
+            fontFamily = FontFamily.SansSerif,
             lineHeight = 17.sp
           )
         }
@@ -252,7 +252,7 @@ fun DeepDiveScreen(
               text = "We’ll explore ${card.title} together, one idea at a time.",
               color = SilverDim,
               fontSize = 12.sp,
-              fontFamily = FontFamily.Monospace
+              fontFamily = FontFamily.SansSerif
             )
           }
         }
@@ -279,10 +279,10 @@ fun DeepDiveScreen(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-              text = "Thinking it through...",
+              text = "Working through the question…",
               color = SilverDim,
               fontSize = 12.sp,
-              fontFamily = FontFamily.Monospace
+              fontFamily = FontFamily.SansSerif
             )
           }
         }
@@ -304,9 +304,9 @@ fun DeepDiveScreen(
         onValueChange = { inputText = it },
         modifier = Modifier
           .weight(1f)
-          .clip(RoundedCornerShape(20.dp))
+          .clip(RoundedCornerShape(9.dp))
           .background(ObsidianSurfaceElevated)
-          .border(0.8.dp, ObsidianBorder, RoundedCornerShape(20.dp))
+          .border(0.8.dp, ObsidianBorder, RoundedCornerShape(9.dp))
           .padding(horizontal = 14.dp, vertical = 10.dp)
           .testTag("deepdive_input_field"),
         textStyle = TextStyle(
@@ -375,7 +375,7 @@ private fun DeepDiveMessageBubble(
           )
         )
         .background(if (isUser) Color(0xFF1E293B) else ObsidianSurface)
-        .border(0.8.dp, if (isUser) ObsidianBorderLight else ObsidianBorder, RoundedCornerShape(20.dp))
+        .border(0.8.dp, if (isUser) ObsidianBorderLight else ObsidianBorder, RoundedCornerShape(9.dp))
         .padding(horizontal = 15.dp, vertical = 12.dp)
     ) {
       Text(

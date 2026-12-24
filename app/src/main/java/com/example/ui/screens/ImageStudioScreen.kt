@@ -114,14 +114,14 @@ fun ImageStudioScreen(
           color = AmberAccent,
           fontSize = 13.sp,
           fontWeight = FontWeight.Bold,
-          fontFamily = FontFamily.Monospace,
+          fontFamily = FontFamily.SansSerif,
           letterSpacing = 1.sp
         )
         Text(
           text = "Image rendering disabled · zero-billing mode",
           color = SilverMuted,
           fontSize = 10.sp,
-          fontFamily = FontFamily.Monospace
+          fontFamily = FontFamily.SansSerif
         )
       }
     }
@@ -164,7 +164,7 @@ fun ImageStudioScreen(
               text = "Prompt lab ready · no image has been generated",
               color = SilverDim,
               fontSize = 12.sp,
-              fontFamily = FontFamily.Monospace
+              fontFamily = FontFamily.SansSerif
             )
           }
         }
@@ -183,7 +183,7 @@ fun ImageStudioScreen(
                 text = "No paid image request will be sent",
                 color = AmberAccent,
                 fontSize = 12.sp,
-                fontFamily = FontFamily.Monospace
+                fontFamily = FontFamily.SansSerif
               )
             }
           }
@@ -208,7 +208,7 @@ fun ImageStudioScreen(
               text = preset,
               color = SilverMuted,
               fontSize = 10.sp,
-              fontFamily = FontFamily.Monospace
+              fontFamily = FontFamily.SansSerif
             )
           }
         }
@@ -227,7 +227,7 @@ fun ImageStudioScreen(
           text = "CONCEPTUAL RENDERING PROMPT",
           color = AmberAccent,
           fontSize = 10.sp,
-          fontFamily = FontFamily.Monospace,
+          fontFamily = FontFamily.SansSerif,
           fontWeight = FontWeight.Bold
         )
 
@@ -246,7 +246,7 @@ fun ImageStudioScreen(
           textStyle = TextStyle(
             color = SilverText,
             fontSize = 13.sp,
-            fontFamily = FontFamily.Monospace
+            fontFamily = FontFamily.SansSerif
           ),
           cursorBrush = SolidColor(AmberAccent)
         )
@@ -272,7 +272,7 @@ fun ImageStudioScreen(
             text = "IMAGE GENERATION DISABLED · ZERO BILLING",
             fontWeight = FontWeight.Bold,
             fontSize = 11.sp,
-            fontFamily = FontFamily.Monospace
+            fontFamily = FontFamily.SansSerif
           )
         }
 
@@ -282,7 +282,7 @@ fun ImageStudioScreen(
             text = resultOutput ?: "",
             color = CyanNeon,
             fontSize = 11.sp,
-            fontFamily = FontFamily.Monospace
+            fontFamily = FontFamily.SansSerif
           )
         }
       }

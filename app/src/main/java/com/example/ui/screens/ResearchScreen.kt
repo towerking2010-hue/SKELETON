@@ -69,10 +69,10 @@ fun ResearchScreen(
       horizontalArrangement = Arrangement.SpaceBetween
     ) {
       Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-        Text(if (sinhala) "මූලාශ්‍ර සොයන්න" else "RESEARCH DESK", color = CyanNeon, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.8.sp)
-        Text(if (sinhala) "විවෘත ශාස්ත්‍රීය දත්ත සමුදාය" else "Open scholarly metadata · no AI calls", color = SilverMuted, fontSize = 11.sp)
+        Text(if (sinhala) "මූලාශ්‍ර සොයන්න" else "Research desk", color = CyanNeon, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.4).sp)
+        Text(if (sinhala) "විවෘත ශාස්ත්‍රීය දත්ත සමුදාය" else "A reading room for reliable sources", color = SilverMuted, fontSize = 11.sp)
       }
-      Text(if (sinhala) "ආපසු" else "BACK", color = SilverText, fontSize = 11.sp, modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(onClick = onBack).padding(10.dp))
+      Text(if (sinhala) "ආපසු" else "Back", color = SilverText, fontSize = 11.sp, modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable(onClick = onBack).padding(horizontal = 12.dp, vertical = 9.dp))
     }
 
     OutlinedTextField(
@@ -82,7 +82,7 @@ fun ResearchScreen(
       singleLine = true,
       label = { Text(if (sinhala) "මාතෘකාවක් සොයන්න" else "Search a topic") },
       placeholder = { Text("e.g. habit formation, cognitive bias, alchemy") },
-      shape = RoundedCornerShape(16.dp)
+      shape = RoundedCornerShape(12.dp)
     )
 
     Button(
@@ -94,7 +94,7 @@ fun ResearchScreen(
             when (val result = ResearchEngine.search(query)) {
               is ResearchSearchResult.Success -> {
                 sources = result.sources
-                status = if (result.sources.isEmpty()) "No records found. Try broader keywords." else "${result.sources.size} records retrieved from Crossref."
+                status = if (result.sources.isEmpty()) "No records found. Try broader keywords." else "${result.sources.size} source records found."
               }
               is ResearchSearchResult.Unavailable -> status = result.message
             }
@@ -105,15 +105,15 @@ fun ResearchScreen(
       enabled = query.isNotBlank() && !searching,
       modifier = Modifier.fillMaxWidth(),
       colors = ButtonDefaults.buttonColors(containerColor = CyanNeon, contentColor = ObsidianBg),
-      shape = RoundedCornerShape(14.dp)
+      shape = RoundedCornerShape(12.dp)
     ) {
       if (searching) CircularProgressIndicator(strokeWidth = 2.dp, modifier = Modifier.height(18.dp))
-      else Text(if (sinhala) "සොයන්න" else "SEARCH OPEN SOURCES", fontWeight = FontWeight.Bold)
+      else Text(if (sinhala) "සොයන්න" else "Search sources", fontWeight = FontWeight.Bold)
     }
 
     Surface(
       color = ObsidianSurface,
-      shape = RoundedCornerShape(14.dp),
+      shape = RoundedCornerShape(12.dp),
       border = androidx.compose.foundation.BorderStroke(1.dp, ObsidianBorder)
     ) {
       Text(
@@ -150,17 +150,17 @@ private fun ResearchSourceCard(source: ResearchSource, onOpen: () -> Unit) {
       .padding(15.dp),
     verticalArrangement = Arrangement.spacedBy(7.dp)
   ) {
-    Text(source.sourceType.uppercase(), color = CyanNeon, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.1.sp)
-    Text(source.title, color = SilverText, fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold)
+    Text(source.sourceType.uppercase(), color = CyanNeon, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.7.sp)
+    Text(source.title, color = SilverText, fontSize = 17.sp, lineHeight = 23.sp, fontWeight = FontWeight.SemiBold)
     val metadata = buildList {
       source.authors.take(3).takeIf { it.isNotEmpty() }?.let { add(it.joinToString(", ")) }
       source.publishedYear?.let { add(it.toString()) }
       source.publisher?.let { add(it) }
     }.joinToString(" · ")
-    if (metadata.isNotBlank()) Text(metadata, color = SilverMuted, fontSize = 10.sp, lineHeight = 15.sp)
-    Text(source.doi?.let { "DOI: $it" } ?: source.url, color = CyanNeon, fontSize = 10.sp)
+    if (metadata.isNotBlank()) Text(metadata, color = SilverMuted, fontSize = 11.sp, lineHeight = 16.sp)
+    Text(source.doi?.let { "DOI: $it" } ?: source.url, color = CyanNeon, fontSize = 11.sp)
     Text(source.evidenceNote, color = SilverMuted, fontSize = 10.sp, lineHeight = 14.sp)
     Spacer(Modifier.height(1.dp))
-    Text("OPEN ORIGINAL RECORD ↗", color = MaterialTheme.colorScheme.tertiary, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+    Text("Read original source ↗", color = MaterialTheme.colorScheme.tertiary, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
   }
 }

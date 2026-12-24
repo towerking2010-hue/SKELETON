@@ -119,7 +119,7 @@ fun ArLensScreen(
           if (!active.get()) return@listener
           cameraProvider.unbindAll()
           camera = cameraProvider.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, preview, analysis)
-          cameraStatus = "LIVE OPTICAL FEED · scanning for text"
+          cameraStatus = "Live text detection · scanning for text"
         } catch (error: Exception) {
           if (active.get()) cameraStatus = "Camera could not start: ${error.localizedMessage ?: "unknown error"}"
         }
@@ -142,7 +142,7 @@ fun ArLensScreen(
       Row(verticalAlignment = Alignment.CenterVertically) {
         SkeletonBracketLogo(size = 18.dp, accentColor = CyanNeon)
         Spacer(Modifier.width(8.dp))
-        Text("AR LENS // LIVE OPTICAL", color = CyanNeon, fontSize = 12.sp, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold)
+        Text("AR LENS · LIVE OPTICAL", color = CyanNeon, fontSize = 12.sp, fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold)
       }
       IconButton(onClick = {
         val next = !torchEnabled
@@ -158,11 +158,11 @@ fun ArLensScreen(
         AndroidView(factory = { previewView }, modifier = Modifier.fillMaxSize())
         // HUD brackets frame the actual camera preview; the scan itself comes from ML Kit.
         Column(Modifier.align(Alignment.TopStart).padding(12.dp)) {
-          Text("[ LIVE CAMERA ]", color = CyanNeon, fontSize = 10.sp, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold)
+          Text("[ LIVE CAMERA ]", color = CyanNeon, fontSize = 10.sp, fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold)
         }
       } else {
         Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-          Text("CAMERA ACCESS REQUIRED", color = CyanNeon, fontSize = 12.sp, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold)
+          Text("CAMERA ACCESS REQUIRED", color = CyanNeon, fontSize = 12.sp, fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold)
           Button(onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) }, colors = ButtonDefaults.buttonColors(containerColor = CyanNeon, contentColor = ObsidianBg)) {
             Text("ENABLE CAMERA")
           }
@@ -171,9 +171,9 @@ fun ArLensScreen(
     }
 
     Column(Modifier.fillMaxWidth().padding(14.dp).clip(RoundedCornerShape(22.dp)).background(ObsidianSurfaceElevated).border(1.dp, ObsidianBorder, RoundedCornerShape(22.dp)).padding(14.dp)) {
-      Text("OPTICAL TEXT DETECTION", color = CyanNeon, fontSize = 10.sp, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold)
+      Text("OPTICAL TEXT DETECTION", color = CyanNeon, fontSize = 10.sp, fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold)
       Spacer(Modifier.height(5.dp))
-      Text(cameraStatus, color = SilverMuted, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+      Text(cameraStatus, color = SilverMuted, fontSize = 10.sp, fontFamily = FontFamily.SansSerif)
       Spacer(Modifier.height(8.dp))
       Text(detectedText.ifBlank { "Point the camera at printed text. Detected text will appear here." }, color = SilverText, fontSize = 12.sp, lineHeight = 17.sp, maxLines = 5)
       Text("Latin-script OCR only in this build; no object identity or semantic understanding is claimed.", color = AmberAccent, fontSize = 9.sp)

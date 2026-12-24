@@ -33,6 +33,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 enum class MainTab {
+  HOME,
   FEED,
   CORE,
   SAVED
@@ -95,7 +96,7 @@ class SkeletonViewModel(application: Application) : AndroidViewModel(application
   private val _adrenalMode = MutableStateFlow(settings.getBoolean("adrenal_mode", false))
   val adrenalMode: StateFlow<Boolean> = _adrenalMode.asStateFlow()
 
-  private val _currentTab = MutableStateFlow(MainTab.FEED)
+  private val _currentTab = MutableStateFlow(if (settings.getInt("launch_count", 0) < 3) MainTab.HOME else MainTab.FEED)
   val currentTab: StateFlow<MainTab> = _currentTab.asStateFlow()
 
   private val _activeDeepDiveCardId = MutableStateFlow<String?>(null)
@@ -175,6 +176,7 @@ class SkeletonViewModel(application: Application) : AndroidViewModel(application
   val activeDeepDiveMessages: StateFlow<List<DeepDiveMessage>>
 
   init {
+    settings.edit().putInt("launch_count", settings.getInt("launch_count", 0) + 1).apply()
     val dao = SkeletonDatabase.getDatabase(application).skeletonDao()
     repository = SkeletonRepository(dao)
     firestoreRepo = FirestoreKnowledgeRepository.create(application)

@@ -96,11 +96,11 @@ fun ConceptColliderScreen(
       Spacer(modifier = Modifier.width(8.dp))
       Column {
         Text(
-          text = "MODE [CONCEPT_COLLIDER]",
+          text = "Concept collider",
           color = AmberAccent,
           fontSize = 13.sp,
           fontWeight = FontWeight.Bold,
-          fontFamily = FontFamily.Monospace,
+          fontFamily = FontFamily.SansSerif,
           letterSpacing = 1.sp
         )
         Text(
@@ -132,7 +132,7 @@ fun ConceptColliderScreen(
             text = "COLLISION CHAMBER",
             color = AmberAccent,
             fontSize = 10.sp,
-            fontFamily = FontFamily.Monospace,
+            fontFamily = FontFamily.SansSerif,
             fontWeight = FontWeight.Bold,
             letterSpacing = 1.sp
           )
@@ -203,7 +203,7 @@ fun ConceptColliderScreen(
               text = "EXECUTE SYNTHESIS (COLLIDE)",
               fontWeight = FontWeight.Bold,
               fontSize = 12.sp,
-              fontFamily = FontFamily.Monospace
+              fontFamily = FontFamily.SansSerif
             )
           }
 
@@ -213,7 +213,7 @@ fun ConceptColliderScreen(
               text = "✓ Collided into: $collisionResultTitle (Added to Feed & Vault!)",
               color = CyanNeon,
               fontSize = 12.sp,
-              fontFamily = FontFamily.Monospace,
+              fontFamily = FontFamily.SansSerif,
               fontWeight = FontWeight.Bold
             )
           }
@@ -240,7 +240,7 @@ fun ConceptColliderScreen(
           text = if (currentLanguage == LanguageSetting.SINHALA) "දැනුම් ගබඩාවෙන් සංකල්ප තෝරන්න" else "TAP TO ASSIGN NODES FROM VAULT",
           color = SilverDim,
           fontSize = 10.sp,
-          fontFamily = FontFamily.Monospace,
+          fontFamily = FontFamily.SansSerif,
           letterSpacing = 1.sp
         )
       }
@@ -274,7 +274,7 @@ fun ConceptColliderScreen(
               text = card.branchDomain,
               color = CyanNeon,
               fontSize = 11.sp,
-              fontFamily = FontFamily.Monospace
+              fontFamily = FontFamily.SansSerif
             )
           }
 
@@ -282,7 +282,7 @@ fun ConceptColliderScreen(
             text = if (cardA?.id == card.id) "[ALPHA]" else if (cardB?.id == card.id) "[BETA]" else "Assign",
             color = if (cardA?.id == card.id) CyanNeon else if (cardB?.id == card.id) AmberAccent else SilverDim,
             fontSize = 11.sp,
-            fontFamily = FontFamily.Monospace,
+            fontFamily = FontFamily.SansSerif,
             fontWeight = FontWeight.Bold
           )
         }
@@ -309,7 +309,7 @@ private fun SelectedColliderSlot(
       text = label,
       color = borderColor,
       fontSize = 9.sp,
-      fontFamily = FontFamily.Monospace,
+      fontFamily = FontFamily.SansSerif,
       fontWeight = FontWeight.Bold
     )
     Spacer(modifier = Modifier.height(2.dp))
@@ -324,7 +324,7 @@ private fun SelectedColliderSlot(
         text = card.branchDomain,
         color = SilverMuted,
         fontSize = 11.sp,
-        fontFamily = FontFamily.Monospace
+        fontFamily = FontFamily.SansSerif
       )
     }
   }

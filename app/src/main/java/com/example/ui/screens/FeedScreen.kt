@@ -3,40 +3,24 @@ package com.example.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.pager.VerticalPager
-import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.pager.VerticalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Psychology
-import androidx.compose.material.icons.filled.School
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ElevatedButton
+import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -53,185 +37,89 @@ import com.example.data.model.FeedCard
 import com.example.data.model.GhostChallenge
 import com.example.data.model.LanguageSetting
 import com.example.data.model.LearningSubject
-import com.example.ui.theme.AmberAccent
-import com.example.ui.theme.CyanNeon
-import com.example.ui.theme.EmeraldMastery
-import com.example.ui.theme.ObsidianBg
-import com.example.ui.theme.ObsidianBorder
-import com.example.ui.theme.ObsidianSurface
-import com.example.ui.theme.ObsidianSurfaceElevated
-import com.example.ui.theme.SilverDim
-import com.example.ui.theme.SilverMuted
-import com.example.ui.theme.SilverText
+import com.example.ui.theme.*
 
 @Composable
-fun FeedScreen(
-  cards: List<FeedCard>,
-  ghostChallenges: List<GhostChallenge>,
-  currentLanguage: LanguageSetting,
-  cringeFilterEnabled: Boolean,
-  onAskDeepDive: (String) -> Unit,
-  onToggleSave: (FeedCard) -> Unit,
-  onTriggerGhostChallenge: () -> Unit,
-  onAnswerGhostChallenge: (GhostChallenge, String) -> Unit,
-  modifier: Modifier = Modifier
-) {
-  val pendingChallenge = ghostChallenges.firstOrNull { it.status == "PENDING" }
-  var challengeAnswerInput by remember { mutableStateOf("") }
-  var selectedSubject by remember { mutableStateOf(LearningSubject.ALL) }
-  val visibleCards = cards.filter { selectedSubject.matches(it) }
-  val pagerState = rememberPagerState(pageCount = { visibleCards.size })
-  LaunchedEffect(selectedSubject) { if (visibleCards.isNotEmpty()) pagerState.scrollToPage(0) }
-
-  Column(
-    modifier = modifier.fillMaxSize().background(ObsidianBg).padding(horizontal = 10.dp, vertical = 4.dp),
-    verticalArrangement = Arrangement.spacedBy(5.dp)
-  ) {
-    Row(
-      modifier = Modifier.fillMaxWidth(),
-      horizontalArrangement = Arrangement.SpaceBetween,
-      verticalAlignment = Alignment.CenterVertically
-    ) {
-      Column {
-        Text("DISCOVER", color = CyanNeon, fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, letterSpacing = 1.5.sp)
-        Text("Full lessons. Your pace.", color = SilverMuted, fontSize = 10.sp)
-      }
-      Text("${visibleCards.size} lessons", color = SilverDim, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
-    }
-
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-      items(LearningSubject.values().toList(), key = { it.name }) { subject ->
-        val selected = subject == selectedSubject
-        Box(
-          modifier = Modifier.clip(RoundedCornerShape(18.dp))
-            .background(if (selected) CyanNeon.copy(alpha = 0.15f) else ObsidianSurface)
-            .border(1.dp, if (selected) CyanNeon else ObsidianBorder, RoundedCornerShape(18.dp))
-            .clickable { selectedSubject = subject }
-            .padding(horizontal = 10.dp, vertical = 6.dp)
-        ) {
-          Text(subject.label, color = if (selected) CyanNeon else SilverMuted, fontSize = 10.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium)
-        }
-      }
-    }
-
-    if (pendingChallenge != null) {
-      Column(
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(15.dp))
-          .background(Color(0xFF191222)).border(1.dp, AmberAccent, RoundedCornerShape(15.dp)).padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(7.dp)
-      ) {
-        Text("GHOST OF MASTERY", color = AmberAccent, fontSize = 10.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
-        Text(pendingChallenge.promptQuestion, color = SilverText, fontSize = 12.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        Row(verticalAlignment = Alignment.CenterVertically) {
-          BasicTextField(
-            value = challengeAnswerInput,
-            onValueChange = { challengeAnswerInput = it },
-            modifier = Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(ObsidianSurfaceElevated).padding(10.dp).testTag("ghost_answer_input"),
-            textStyle = TextStyle(color = SilverText, fontSize = 12.sp),
-            cursorBrush = SolidColor(AmberAccent),
-            decorationBox = { inner -> Box { if (challengeAnswerInput.isBlank()) Text("Your explanation…", color = SilverDim, fontSize = 12.sp); inner() } }
-          )
-          Spacer(Modifier.width(8.dp))
-          ElevatedButton(
-            onClick = { onAnswerGhostChallenge(pendingChallenge, challengeAnswerInput.trim()); challengeAnswerInput = "" },
-            enabled = challengeAnswerInput.isNotBlank(),
-            colors = ButtonDefaults.elevatedButtonColors(containerColor = AmberAccent, contentColor = ObsidianBg),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 8.dp)
-          ) { Text("CHECK", fontSize = 10.sp, fontWeight = FontWeight.Bold) }
-        }
-      }
-    } else {
-      Row(
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(ObsidianSurface)
-          .clickable { onTriggerGhostChallenge() }.padding(horizontal = 10.dp, vertical = 5.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-      ) {
-        Text("⚡ Quick mastery challenge", color = SilverMuted, fontSize = 11.sp)
-        Text("START", color = AmberAccent, fontSize = 10.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
-      }
-    }
-
-    if (visibleCards.isEmpty()) {
-      Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-        Text(if (cards.isEmpty()) "Your learning library is waiting. Ask CORE to explore a topic." else "No lessons in this subject yet.", color = SilverDim, fontSize = 13.sp)
-      }
-    } else {
-      VerticalPager(
-        state = pagerState,
-        modifier = Modifier.weight(1f).fillMaxWidth().testTag("discovery_fullscreen_pager"),
-        pageSpacing = 8.dp
-      ) { page ->
-        val card = visibleCards[page]
-        DiscoveryLessonCard(
-          card = card,
-          page = page + 1,
-          total = visibleCards.size,
-          modifier = Modifier.fillMaxSize(),
-          onAsk = { onAskDeepDive(card.id) },
-          onSave = { onToggleSave(card) }
-        )
-      }
-    }
+fun FeedScreen(cards:List<FeedCard>,ghostChallenges:List<GhostChallenge>,currentLanguage:LanguageSetting,cringeFilterEnabled:Boolean,onAskDeepDive:(String)->Unit,onToggleSave:(FeedCard)->Unit,onTriggerGhostChallenge:()->Unit,onAnswerGhostChallenge:(GhostChallenge,String)->Unit,onOpenHome:()->Unit={},onOpenCore:()->Unit={},onOpenVault:()->Unit={},onOpenDrawer:()->Unit={},modifier:Modifier=Modifier){
+ var selectedSubject by remember{mutableStateOf(LearningSubject.ALL)}
+ var challengeAnswer by remember{mutableStateOf("")}
+ val pending=ghostChallenges.firstOrNull{it.status=="PENDING"}
+ val visible=cards.filter{selectedSubject.matches(it)}
+ val pager=rememberPagerState(pageCount={visible.size})
+ LaunchedEffect(selectedSubject,visible.size){if(visible.isNotEmpty())pager.scrollToPage(0)}
+ Box(modifier.fillMaxSize().background(ObsidianBg).testTag("discovery_fullscreen_pager")){
+  if(visible.isNotEmpty()){
+   VerticalPager(state=pager,modifier=Modifier.fillMaxSize(),pageSpacing=0.dp){page->
+    EditorialReelCard(visible[page],page,visible.size,currentLanguage,onSave={onToggleSave(visible[page])},onAsk={onAskDeepDive(visible[page].id)})
+   }
+  }else{
+   Column(Modifier.fillMaxSize().padding(28.dp),verticalArrangement=Arrangement.Center){
+    Text(if(currentLanguage==LanguageSetting.SINHALA)"තවමත් අදහස් නොමැත" else "Your next idea is waiting.",color=SilverText,fontSize=27.sp,fontFamily=FontFamily.Serif)
+    Spacer(Modifier.height(9.dp));Text(if(currentLanguage==LanguageSetting.SINHALA)"CORE සමඟ මාතෘකාවක් ගවේෂණය කරන්න." else "Explore a topic with CORE and it will appear here.",color=SilverMuted,fontSize=13.sp)
+    Spacer(Modifier.height(15.dp));Text(if(currentLanguage==LanguageSetting.SINHALA)"CORE විවෘත කරන්න →" else "OPEN CORE  →",color=CyanNeon,fontSize=10.sp,fontWeight=FontWeight.Bold,modifier=Modifier.clickable(onClick=onOpenCore).padding(vertical=10.dp))
+   }
   }
+  Column(Modifier.align(Alignment.TopStart).fillMaxWidth().background(ObsidianBg.copy(alpha=.94f)).padding(top=5.dp,bottom=8.dp)){
+   Row(Modifier.fillMaxWidth().padding(horizontal=18.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
+    Column(verticalArrangement=Arrangement.spacedBy(2.dp)){Text("SKELETON",color=SilverText,fontSize=12.sp,fontWeight=FontWeight.Bold,letterSpacing=1.4.sp);Text(if(currentLanguage==LanguageSetting.SINHALA)"දැනුමට ඉඩක්" else "THE KNOWLEDGE EDIT",color=SilverMuted,fontSize=8.sp,letterSpacing=1.sp)}
+    Row(verticalAlignment=Alignment.CenterVertically){IconButton(onClick=onOpenHome,modifier=Modifier.size(38.dp).testTag("reels_home_button")){Icon(Icons.Filled.Home,contentDescription="Home",tint=SilverMuted)};IconButton(onClick=onOpenDrawer,modifier=Modifier.size(38.dp).testTag("reels_menu_button")){Icon(Icons.Filled.Menu,contentDescription="Menu",tint=SilverMuted)}}
+   }
+   LazyRow(Modifier.fillMaxWidth().padding(start=14.dp,end=14.dp,top=6.dp),horizontalArrangement=Arrangement.spacedBy(7.dp)){
+    items(LearningSubject.values().toList(),key={it.name}){subject->
+     val chosen=subject==selectedSubject
+     Box(Modifier.clip(RoundedCornerShape(18.dp)).background(if(chosen)CyanNeon else ObsidianSurface).border(1.dp,if(chosen)CyanNeon else ObsidianBorder,RoundedCornerShape(18.dp)).clickable{selectedSubject=subject}.padding(horizontal=12.dp,vertical=8.dp)){
+      Text(subject.label,color=if(chosen)ObsidianBg else SilverMuted,fontSize=9.sp,fontWeight=if(chosen)FontWeight.Bold else FontWeight.Medium)
+     }
+    }
+   }
+  }
+  Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(ObsidianBg.copy(alpha=.96f)).navigationBarsPadding().padding(horizontal=14.dp,vertical=6.dp),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically){
+   Text(if(currentLanguage==LanguageSetting.SINHALA)"සොයාගැනීම් "+(if(visible.isEmpty())0 else pager.currentPage+1)+"/"+visible.size else "IDEA "+(if(visible.isEmpty())0 else pager.currentPage+1)+" / "+visible.size,color=SilverMuted,fontSize=9.sp)
+   Row(verticalAlignment=Alignment.CenterVertically){
+    IconButton(onClick=onOpenCore,modifier=Modifier.size(42.dp).clip(CircleShape).background(ObsidianSurface)){Icon(Icons.Filled.Psychology,contentDescription="Ask CORE",tint=CyanNeon)}
+    IconButton(onClick=onOpenVault,modifier=Modifier.size(42.dp).clip(CircleShape).background(ObsidianSurface)){Icon(Icons.Filled.Bookmark,contentDescription="Library",tint=SilverText)}
+   }
+  }
+  if(pending!=null){
+   Row(Modifier.align(Alignment.BottomCenter).padding(bottom=67.dp).clip(RoundedCornerShape(9.dp)).background(ObsidianSurfaceElevated).border(1.dp,AmberAccent,RoundedCornerShape(9.dp)).padding(9.dp),verticalAlignment=Alignment.CenterVertically){
+    Text(pending.promptQuestion,color=SilverText,fontSize=10.sp,maxLines=2,overflow=TextOverflow.Ellipsis,modifier=Modifier.weight(1f))
+    Spacer(Modifier.width(7.dp))
+    BasicTextField(value=challengeAnswer,onValueChange={challengeAnswer=it},modifier=Modifier.width(88.dp).background(ObsidianBg).padding(8.dp).testTag("ghost_answer_input"),textStyle=TextStyle(color=SilverText,fontSize=11.sp),cursorBrush=SolidColor(CyanNeon))
+    Text("CHECK",color=AmberAccent,fontSize=9.sp,fontWeight=FontWeight.Bold,modifier=Modifier.clickable{if(challengeAnswer.isNotBlank()){onAnswerGhostChallenge(pending,challengeAnswer.trim());challengeAnswer=""}}.padding(8.dp))
+   }
+  }
+ }
 }
 
 @Composable
-private fun DiscoveryLessonCard(
-  card: FeedCard,
-  page: Int,
-  total: Int,
-  modifier: Modifier = Modifier,
-  onAsk: () -> Unit,
-  onSave: () -> Unit
-) {
-  Column(
-    modifier = modifier.clip(RoundedCornerShape(24.dp))
-      .background(ObsidianSurface).border(1.dp, ObsidianBorder, RoundedCornerShape(24.dp))
-      .padding(15.dp),
-    verticalArrangement = Arrangement.SpaceBetween
-  ) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-      Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-        Text(card.branchDomain.uppercase(), color = CyanNeon, fontSize = 10.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, letterSpacing = 1.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-        Text("$page / $total", color = SilverDim, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
-      }
-      Text(card.title, color = SilverText, fontSize = 27.sp, lineHeight = 33.sp, fontWeight = FontWeight.Bold)
-      Column(
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(ObsidianSurfaceElevated).padding(15.dp),
-        verticalArrangement = Arrangement.spacedBy(7.dp)
-      ) {
-        Text("THE QUESTION", color = AmberAccent, fontSize = 10.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
-        Text(card.itch, color = SilverText, fontSize = 15.sp, lineHeight = 23.sp)
-      }
-      Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
-        Text("THE IDEA", color = CyanNeon, fontSize = 10.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
-        Text(card.intuition, color = SilverMuted, fontSize = 14.sp, lineHeight = 22.sp)
-      }
-      Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
-        Text("WHY IT WORKS", color = SilverDim, fontSize = 10.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
-        Text(card.skeleton, color = SilverText, fontSize = 13.sp, lineHeight = 20.sp)
-      }
-    }
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-      if (card.recallStage > 0) {
-        Text(if (card.recallStage >= 4) "MASTERED" else "RECALL STAGE ${card.recallStage}/4", color = EmeraldMastery, fontSize = 10.sp, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold)
-      }
-      Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = onSave, modifier = Modifier.size(46.dp).clip(CircleShape).background(ObsidianSurfaceElevated).testTag("save_card_button_${card.id}")) {
-          Icon(if (card.isSaved) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder, contentDescription = if (card.isSaved) "Unsave discovery" else "Save discovery", tint = if (card.isSaved) AmberAccent else SilverMuted)
-        }
-        ElevatedButton(
-          onClick = onAsk,
-          modifier = Modifier.weight(1f).height(46.dp).testTag("open_deep_dive_${card.id}"),
-          colors = ButtonDefaults.elevatedButtonColors(containerColor = CyanNeon, contentColor = ObsidianBg),
-          shape = RoundedCornerShape(15.dp)
-        ) {
-          Icon(Icons.Filled.Psychology, contentDescription = null, modifier = Modifier.size(17.dp))
-          Spacer(Modifier.width(7.dp))
-          Text("Talk this through", fontWeight = FontWeight.Bold, fontSize = 12.sp)
-        }
-      }
-    }
+private fun EditorialReelCard(card:FeedCard,index:Int,total:Int,language:LanguageSetting,onSave:()->Unit,onAsk:()->Unit){
+ Box(Modifier.fillMaxSize().background(ObsidianBg)){
+  Column(Modifier.fillMaxWidth().height(260.dp).background(ObsidianSurface).align(Alignment.TopCenter),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Center){
+   Box(Modifier.size(158.dp).clip(CircleShape).background(Color(0xFF6E7C62)),contentAlignment=Alignment.Center){
+    Text(card.branchDomain.take(2).uppercase(),color=Color(0xFFF2EEDF),fontSize=36.sp,fontFamily=FontFamily.Serif,fontWeight=FontWeight.Medium)
+   }
   }
+  Column(Modifier.fillMaxSize().padding(start=22.dp,end=70.dp,top=286.dp,bottom=100.dp),verticalArrangement=Arrangement.spacedBy(13.dp)){
+   Text(card.branchDomain.uppercase()+"  ·  "+(if(language==LanguageSetting.SINHALA)"දැනුම් සටහන" else "A SHORT READ"),color=CyanNeon,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=1.1.sp)
+   Text(card.title,color=SilverText,fontSize=29.sp,lineHeight=34.sp,fontFamily=FontFamily.Serif,fontWeight=FontWeight.Medium,maxLines=3,overflow=TextOverflow.Ellipsis)
+   Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(9.dp)).background(ObsidianSurface).padding(14.dp),verticalArrangement=Arrangement.spacedBy(7.dp)){
+    Text(if(language==LanguageSetting.SINHALA)"ප්‍රශ්නය" else "START WITH A QUESTION",color=AmberAccent,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.8.sp)
+    Text(card.itch,color=SilverText,fontSize=14.sp,lineHeight=21.sp,maxLines=4,overflow=TextOverflow.Ellipsis)
+   }
+   Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
+    Text(if(language==LanguageSetting.SINHALA)"මූලික අදහස" else "THE IDEA",color=CyanNeon,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.8.sp)
+    Text(card.intuition,color=SilverMuted,fontSize=14.sp,lineHeight=21.sp,maxLines=4,overflow=TextOverflow.Ellipsis)
+   }
+   Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
+    Text(if(language==LanguageSetting.SINHALA)"තව දුරටත්" else "A LITTLE DEEPER",color=SilverDim,fontSize=9.sp,fontWeight=FontWeight.Bold,letterSpacing=.8.sp)
+    Text(card.skeleton,color=SilverText,fontSize=12.sp,lineHeight=18.sp,maxLines=4,overflow=TextOverflow.Ellipsis)
+   }
+  }
+  Column(Modifier.align(Alignment.CenterEnd).padding(end=10.dp),verticalArrangement=Arrangement.spacedBy(14.dp),horizontalAlignment=Alignment.CenterHorizontally){
+   IconButton(onClick=onSave,modifier=Modifier.size(42.dp).clip(CircleShape).background(ObsidianSurface).testTag("save_card_button_"+card.id)){Icon(if(card.isSaved)Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,contentDescription=if(card.isSaved)"Remove from library" else "Save to library",tint=if(card.isSaved)AmberAccent else SilverText)}
+   IconButton(onClick=onAsk,modifier=Modifier.size(42.dp).clip(CircleShape).background(ObsidianSurface).testTag("open_deep_dive_"+card.id)){Icon(Icons.Filled.Psychology,contentDescription="Explore with CORE",tint=CyanNeon)}
+   Text((index+1).toString()+"/"+total,color=SilverMuted,fontSize=9.sp)
+  }
+  Text(if(language==LanguageSetting.SINHALA)"ඊළඟ අදහස සඳහා ඉහළට ස්වයිප් කරන්න" else "SWIPE UP FOR THE NEXT IDEA",color=SilverDim,fontSize=8.sp,letterSpacing=.5.sp,modifier=Modifier.align(Alignment.BottomStart).padding(start=22.dp,bottom=45.dp))
+ }
 }

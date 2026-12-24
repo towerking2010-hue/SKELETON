@@ -141,7 +141,7 @@ fun VaultMailerScreen(
             text = "GMAIL // VAULT MAILER",
             color = CyanNeon,
             fontSize = 11.sp,
-            fontFamily = FontFamily.Monospace,
+            fontFamily = FontFamily.SansSerif,
             fontWeight = FontWeight.Bold,
             letterSpacing = 1.sp
           )
@@ -199,7 +199,7 @@ fun VaultMailerScreen(
                 text = userEmail,
                 color = SilverMuted,
                 fontSize = 11.sp,
-                fontFamily = FontFamily.Monospace
+                fontFamily = FontFamily.SansSerif
               )
             }
           }
@@ -216,7 +216,7 @@ fun VaultMailerScreen(
               color = EmeraldMastery,
               fontSize = 9.sp,
               fontWeight = FontWeight.Bold,
-              fontFamily = FontFamily.Monospace
+              fontFamily = FontFamily.SansSerif
             )
           }
         }
@@ -229,7 +229,7 @@ fun VaultMailerScreen(
         text = "DISPATCH REPORT TYPE",
         color = SilverMuted,
         fontSize = 10.sp,
-        fontFamily = FontFamily.Monospace,
+        fontFamily = FontFamily.SansSerif,
         letterSpacing = 1.sp
       )
 
@@ -262,7 +262,7 @@ fun VaultMailerScreen(
                   color = if (isSelected) CyanNeon else SilverText,
                   fontSize = 12.sp,
                   fontWeight = FontWeight.Bold,
-                  fontFamily = FontFamily.Monospace
+                  fontFamily = FontFamily.SansSerif
                 )
                 Text(
                   text = report.desc,
@@ -311,7 +311,7 @@ fun VaultMailerScreen(
               color = SilverText,
               fontSize = 11.sp,
               fontWeight = FontWeight.Bold,
-              fontFamily = FontFamily.Monospace
+              fontFamily = FontFamily.SansSerif
             )
           }
           Text(
@@ -321,7 +321,7 @@ fun VaultMailerScreen(
           )
         }
 
-        Text("MANUAL", color = AmberAccent, fontSize = 9.sp, fontFamily = FontFamily.Monospace)
+        Text("MANUAL", color = AmberAccent, fontSize = 9.sp, fontFamily = FontFamily.SansSerif)
       }
 
       Spacer(modifier = Modifier.height(14.dp))
@@ -381,7 +381,7 @@ fun VaultMailerScreen(
           text = msg,
           color = EmeraldMastery,
           fontSize = 10.sp,
-          fontFamily = FontFamily.Monospace
+          fontFamily = FontFamily.SansSerif
         )
       }
 
@@ -392,7 +392,7 @@ fun VaultMailerScreen(
         text = "TRANSMISSION AUDIT LOG",
         color = SilverMuted,
         fontSize = 10.sp,
-        fontFamily = FontFamily.Monospace,
+        fontFamily = FontFamily.SansSerif,
         letterSpacing = 1.sp
       )
 
@@ -424,14 +424,14 @@ fun VaultMailerScreen(
                 text = "${log.timestamp} -> ${log.recipient}",
                 color = SilverDim,
                 fontSize = 9.sp,
-                fontFamily = FontFamily.Monospace
+                fontFamily = FontFamily.SansSerif
               )
             }
             Text(
               text = log.status,
               color = EmeraldMastery,
               fontSize = 9.sp,
-              fontFamily = FontFamily.Monospace,
+              fontFamily = FontFamily.SansSerif,
               fontWeight = FontWeight.Bold
             )
           }

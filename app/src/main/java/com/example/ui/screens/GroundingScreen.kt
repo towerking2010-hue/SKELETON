@@ -108,14 +108,14 @@ fun GroundingScreen(
           color = CyanNeon,
           fontSize = 13.sp,
           fontWeight = FontWeight.Bold,
-          fontFamily = FontFamily.Monospace,
+          fontFamily = FontFamily.SansSerif,
           letterSpacing = 1.sp
         )
         Text(
           text = "External grounding disabled · no search/map calls",
           color = SilverMuted,
           fontSize = 10.sp,
-          fontFamily = FontFamily.Monospace
+          fontFamily = FontFamily.SansSerif
         )
       }
     }
@@ -142,7 +142,7 @@ fun GroundingScreen(
           Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Filled.Search, contentDescription = null, modifier = Modifier.size(16.dp))
             Spacer(modifier = Modifier.width(6.dp))
-            Text("Google Search Data", fontSize = 11.sp, fontFamily = FontFamily.Monospace)
+            Text("Google Search Data", fontSize = 11.sp, fontFamily = FontFamily.SansSerif)
           }
         }
       )
@@ -157,7 +157,7 @@ fun GroundingScreen(
           Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Filled.Place, contentDescription = null, modifier = Modifier.size(16.dp))
             Spacer(modifier = Modifier.width(6.dp))
-            Text("Google Maps Data", fontSize = 11.sp, fontFamily = FontFamily.Monospace)
+            Text("Google Maps Data", fontSize = 11.sp, fontFamily = FontFamily.SansSerif)
           }
         }
       )
@@ -184,7 +184,7 @@ fun GroundingScreen(
             text = if (selectedTab == 0) "REAL-TIME SEARCH GROUNDING PROMPT" else "GEOGRAPHIC MAPS GROUNDING TARGET",
             color = if (selectedTab == 0) CyanNeon else AmberAccent,
             fontSize = 10.sp,
-            fontFamily = FontFamily.Monospace,
+            fontFamily = FontFamily.SansSerif,
             fontWeight = FontWeight.Bold
           )
 
@@ -204,7 +204,7 @@ fun GroundingScreen(
             textStyle = TextStyle(
               color = SilverText,
               fontSize = 13.sp,
-              fontFamily = FontFamily.Monospace
+              fontFamily = FontFamily.SansSerif
             ),
             cursorBrush = SolidColor(if (selectedTab == 0) CyanNeon else AmberAccent)
           )
@@ -259,7 +259,7 @@ fun GroundingScreen(
                 text = "DISABLED · ZERO BILLING",
                 fontWeight = FontWeight.Bold,
                 fontSize = 11.sp,
-                fontFamily = FontFamily.Monospace
+                fontFamily = FontFamily.SansSerif
               )
             }
           }
@@ -281,7 +281,7 @@ fun GroundingScreen(
               text = if (selectedTab == 0) "GROUNDED SEARCH FINDINGS" else "GEOGRAPHIC GROUNDED TELEMETRY",
               color = EmeraldMastery,
               fontSize = 10.sp,
-              fontFamily = FontFamily.Monospace,
+              fontFamily = FontFamily.SansSerif,
               fontWeight = FontWeight.Bold
             )
 
@@ -291,7 +291,7 @@ fun GroundingScreen(
               text = groundingResult ?: "",
               color = SilverText,
               fontSize = 13.sp,
-              fontFamily = FontFamily.Monospace,
+              fontFamily = FontFamily.SansSerif,
               lineHeight = 19.sp
             )
           }
